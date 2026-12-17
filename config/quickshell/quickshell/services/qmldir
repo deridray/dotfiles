@@ -1,6 +1,0 @@
-singleton Theme 1.0 Theme.qml
-singleton MangoService 1.0 MangoService.qml
-singleton NotifService 1.0 NotifService.qml
-singleton ControlService 1.0 ControlService.qml
-singleton SystemStats 1.0 SystemStats.qml
-singleton MediaService 1.0 MediaService.qml
