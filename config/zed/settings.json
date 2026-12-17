@@ -1,0 +1,106 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "cli_default_open_behavior": "existing_window",
+  "suggest_extensions": false,
+  "format_on_save": "off",
+  "proxy": "",
+  "global_lsp_settings": {
+    "button": false,
+  },
+  "diagnostics": {
+    "button": false,
+  },
+  "active_pane_modifiers": {
+    "inactive_opacity": 0.8,
+  },
+  "bottom_dock_layout": "contained",
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+  },
+  "title_bar": {
+    "show_branch_name": true,
+    "show_branch_status_icon": true,
+  },
+  "status_bar": {
+    "cursor_position_button": false,
+  },
+  "agent_ui_font_size": 14.0,
+  "project_panel": {
+    "auto_fold_dirs": false,
+    "git_status_indicator": true,
+    "entry_spacing": "standard",
+    "dock": "left",
+  },
+  "outline_panel": {
+    "button": false,
+    "dock": "right",
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "right",
+  },
+  "agent": {
+    "commit_message_model": {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "enable_thinking": false
+    },
+    "default_profile": "ask",
+    "default_model": {
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "enable_thinking": true,
+      "effort": "medium"
+    },
+    "threads_sidebar": {
+      "auto_open": true,
+      "position": "right",
+    },
+    "button": true,
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "show_count_badge": false,
+    "file_icons": false,
+    "collapse_untracked_diff": false,
+    "tree_view": false,
+    "dock": "right",
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "terminal": {
+    "show_count_badge": false,
+    "starts_open": false,
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_fallbacks": ["monospace"],
+  },
+  "base_keymap": "VSCode",
+  "minimap": {
+    "show": "always",
+  },
+  "buffer_font_fallbacks": ["monospace"],
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_size": 16.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "system",
+    "light": "Ayu Light",
+    "dark": "Darker Horizon",
+  },
+}

@@ -1,0 +1,119 @@
+{
+  "wallpaperDirectory": "~/wallpapers",
+  "wallpaperProvider": "awww",
+  "wallpaperLayout": "grid",
+  "wallpaperColumns": 4,
+  "wallpaperPreviewSize": 180,
+  "globalRadius": 16,
+  "mangoRadiusSync": true,
+  "globalOpacity": 0.7,
+  "globalAnimationSpeed": 1,
+  "globalFont": "JetBrainsMono Nerd Font",
+  "globalFontSize": 14,
+  "globalBarHeight": 32,
+  "globalSpacing": 4,
+  "globalMargin": 0,
+  "globalPadding": 8,
+  "pinnedApps": [
+    "osu-wine",
+    "discord",
+    "com.ayugram.desktop",
+    "spotifast"
+  ],
+  "layout": {
+    "barStyle": 1,
+    "barEdge": 0,
+    "launcherX": 0,
+    "launcherY": 0,
+    "launcherSize": 1,
+    "dashboardX": 0,
+    "settingsX": 0,
+    "toastX": 0,
+    "toastEdge": 0,
+    "lockMedia": 1
+  },
+  "barModules": [
+    {
+      "id": "workspaces",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "clock",
+      "zone": "center",
+      "enabled": true
+    },
+    {
+      "id": "cpu",
+      "zone": "right",
+      "enabled": false
+    },
+    {
+      "id": "tray",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "ram",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "network",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "volume",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "battery",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "notifications",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "gpu",
+      "zone": "right",
+      "enabled": false
+    },
+    {
+      "id": "media",
+      "zone": "left",
+      "enabled": true
+    }
+  ],
+  "overrides": {
+    "workspaces": {
+      "hideLayout": 1,
+      "icons": false,
+      "marker": 2,
+      "windowDots": false
+    },
+    "clock": {
+      "icons": false
+    },
+    "launcher": {
+      "rows1": 9,
+      "animationSpeed": 1
+    },
+    "media": {
+      "blacklist": [
+        "firefox",
+        "chromium"
+      ]
+    },
+    "dashboard": {
+      "blacklist": [
+        "firefox",
+        "chromium"
+      ]
+    }
+  }
+}

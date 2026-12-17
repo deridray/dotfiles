@@ -1,0 +1,11 @@
+#Autostart
+exec_once=awww-daemon
+exec_once=/usr/lib/xdg-desktop-portal-wlr &
+exec_once=/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+exec_once=otd-daemon &
+exec_once=udiskie &
+exec_once=rmmod wacom
+exec_once=wl-paste --watch cliphist store
+exec_once=wl-paste --type text --watch cliphist -max-items=50 store
+exec_once=wl-paste --type image --watch cliphist -max-items=50 store
+exec_once=gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Ice

@@ -1,0 +1,28 @@
+# folders
+btop
+cava
+fastfetch
+fish
+gtk-3.0
+gtk-4.0
+hypr
+mango
+niri
+kitty
+foot
+matugen
+nvim
+qt5ct
+qt6ct
+quickshell
+rofi
+spicetify
+swaync
+waybar
+waypaper
+xsettingsd
+yazi
+
+# files
+user-dirs.dirs
+starship.toml

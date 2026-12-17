@@ -1,0 +1,11 @@
+# Mango Conf.dig :D
+auto_reload_config=1
+
+source=~/.config/mango/conf.d/appearance.toml
+source=~/.config/mango/conf.d/autostart.toml
+source=~/.config/mango/conf.d/binds.toml
+source=~/.config/mango/conf.d/colors.toml
+source=~/.config/mango/conf.d/input.toml
+source=~/.config/mango/conf.d/layouts.toml
+source=~/.config/mango/conf.d/monitors.toml
+source=~/.config/mango/conf.d/windowrules.toml
