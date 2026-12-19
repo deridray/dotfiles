@@ -49,14 +49,14 @@
   },
   "agent": {
     "commit_message_model": {
-      "provider": "google",
-      "model": "gemini-2.5-flash",
+      "provider": "openai-subscribed",
+      "model": "gpt-5.6-luna",
       "enable_thinking": false
     },
     "default_profile": "ask",
     "default_model": {
-      "provider": "google",
-      "model": "gemini-4-hydrogen",
+      "provider": "openai-subscribed",
+      "model": "gpt-5.6-luna",
       "enable_thinking": true,
       "effort": "medium"
     },

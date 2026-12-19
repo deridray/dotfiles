@@ -11,15 +11,11 @@ Item {
     property bool controlOpen: false
     signal openAudioControl()
 
-    readonly property PwNode sink: Pipewire.defaultAudioSink
-
-    PwObjectTracker {
-        objects: root.sink ? [root.sink] : []
-    }
-
-    readonly property bool audioReady: sink !== null && sink.ready && sink.audio !== null && !isNaN(sink.audio.volume)
-    readonly property bool muted: audioReady ? sink.audio.muted : false
-    readonly property int volumePercent: audioReady ? Math.round(sink.audio.volume * 100) : 0
+    readonly property PwNode sink: Indicators.sink
+    readonly property bool audioReady: Indicators.audioReady
+    readonly property bool muted: Indicators.muted
+    readonly property int volumePercent: Indicators.volumePercent
+    readonly property string volumeIcon: Indicators.volumeIcon
 
     property bool pulseActive: false
     onVolumePercentChanged: pulse()
@@ -37,21 +33,14 @@ Item {
         onTriggered: root.pulseActive = false
     }
 
-    readonly property string volumeIcon: {
-        if (muted || volumePercent === 0) return "󰝟";
-        if (volumePercent < 35) return "󰕿";
-        if (volumePercent < 70) return "󰖀";
-        return "󰕾";
-    }
-
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
     implicitWidth: row.implicitWidth + Theme.paddingFor("volume") * 2
     implicitHeight: Theme.barHeight - 8
 
     ModuleLine {
-        hovered: mouseArea.containsMouse
+        hovered: root.parent?.lineHovered ?? false
         active: root.pulseActive
-        color: root.muted ? Theme.error : Theme.primary
+        color: root.muted ? Theme.error : Theme.accentFor("volume")
     }
 
     Row {
@@ -66,14 +55,16 @@ Item {
         }
 
         Text {
-            visible: root.icons
+            visible: root.icons && !Theme.formatHasIcon("volume")
             anchors.verticalCenter: parent.verticalCenter
             text: root.volumeIcon
-            font.family: Theme.monoFamily
-            font.pixelSize: Theme.px("volume", Theme.iconSize)
+            font.family: Theme.barIconFamily
+            width: Math.ceil(font.pixelSize * 1.25)
+            horizontalAlignment: Text.AlignHCenter
+            font.pixelSize: Theme.px("volume", Theme.iconSizeFor("volume"))
             color: root.controlOpen
-                ? Theme.primary
-                : (root.muted ? Theme.error : Theme.primary)
+                ? Theme.accentFor("volume")
+                : (root.muted ? Theme.error : Theme.accentFor("volume"))
 
             Behavior on color {
                 ColorAnimation { duration: 140 }
@@ -81,14 +72,21 @@ Item {
         }
 
         Text {
-            visible: !root.icons || root.displayMode !== 2
+            visible: Theme.hasFormat("volume") || !root.icons || root.displayMode !== 2
             anchors.verticalCenter: parent.verticalCenter
-            text: root.muted ? "muted" : (root.volumePercent + "%")
-            font.family: Theme.fontFor("volume")
+            text: Theme.formatText("volume", {
+                value: root.muted ? "muted" : root.volumePercent,
+                percent: root.volumePercent,
+                state: root.muted ? "muted" : "active",
+                icon: root.volumeIcon
+            }, root.muted ? "muted" : (root.volumePercent + "%"))
+            width: Math.min(implicitWidth, Theme.maxWidthFor("volume", 220))
+            elide: Text.ElideRight
+            font.family: Theme.formatHasIcon("volume") ? Theme.monoFamily : Theme.fontFor("volume")
             font.pixelSize: Theme.px("volume", Theme.fontSize - 1)
-            font.weight: Font.Medium
+            font.weight: Theme.fontWeightFor("volume")
             color: root.controlOpen
-                ? Theme.primary
+                ? Theme.accentFor("volume")
                 : (root.muted ? Theme.textOnSurfaceVariant : Theme.textOnSurface)
 
             Behavior on color {
@@ -104,6 +102,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
 
+        onPressed: root.parent.clearHighlight()
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
                 if (root.audioReady) {
@@ -116,7 +115,7 @@ Item {
 
         onWheel: wheel => {
             if (!root.audioReady) return;
-            const step = 0.02;
+            const step = Number(Theme.overrideFor("volume").wheelStep ?? 2) / 100;
             const delta = wheel.angleDelta.y > 0 ? step : (wheel.angleDelta.y < 0 ? -step : 0);
             if (delta !== 0) {
                 root.sink.audio.volume = Math.max(0.0, Math.min(1.5, root.sink.audio.volume + delta));

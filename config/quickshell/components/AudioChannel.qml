@@ -65,7 +65,8 @@ ColumnLayout {
         DashCommand {
             section: "controlCenter"
             enabled: !!channel.audio
-            text: channel.muted ? "󰝟  unmute" : "mute"
+            glyph: channel.input ? (channel.muted ? "" : "") : (channel.muted ? "" : "")
+            text: channel.muted ? "unmute" : "mute"
             onTriggered: channel.audio.muted = !channel.muted
         }
     }

@@ -24,7 +24,7 @@ Item {
     implicitHeight: Theme.barHeight - 8
 
     ModuleLine {
-        hovered: mouseArea.containsMouse
+        hovered: root.parent?.lineHovered ?? false
     }
 
     Row {
@@ -39,16 +39,16 @@ Item {
         }
 
         Text {
-            visible: root.icons
+            visible: root.icons && !Theme.formatHasIcon("notifications")
             anchors.verticalCenter: parent.verticalCenter
             text: root.bellIcon
             font.family: Theme.monoFamily
-            font.pixelSize: Theme.px("notifications", Theme.iconSize)
+            font.pixelSize: Theme.px("notifications", Theme.iconSizeFor("notifications"))
             color: root.panelOpen
-                ? Theme.primary
+                ? Theme.accentFor("notifications")
                 : (NotifService.dnd
                     ? Theme.textOnSurfaceVariant
-                    : (NotifService.hasNotifications ? Theme.primary : Theme.textOnSurface))
+                    : (NotifService.hasNotifications ? Theme.accentFor("notifications") : Theme.textOnSurface))
 
             Behavior on color {
                 ColorAnimation { duration: 140 }
@@ -56,15 +56,21 @@ Item {
         }
 
         Text {
-            visible: !root.icons || (root.displayMode !== 2 && NotifService.count > 0)
+            visible: Theme.hasFormat("notifications") || !root.icons || (root.displayMode !== 2 && NotifService.count > 0)
             anchors.verticalCenter: parent.verticalCenter
-            text: !root.icons && NotifService.dnd ? "dnd " + NotifService.count : NotifService.count
-            font.family: Theme.fontFor("notifications")
+            text: Theme.formatText("notifications", {
+                count: NotifService.count,
+                state: NotifService.dnd ? "dnd" : "active",
+                icon: root.bellIcon
+            }, !root.icons && NotifService.dnd ? "dnd " + NotifService.count : String(NotifService.count))
+            width: Math.min(implicitWidth, Theme.maxWidthFor("notifications", 220))
+            elide: Text.ElideRight
+            font.family: Theme.formatHasIcon("notifications") ? Theme.monoFamily : Theme.fontFor("notifications")
             font.pixelSize: Theme.px("notifications", Theme.fontSize - 2)
-            font.weight: Font.Bold
+            font.weight: Math.max(Theme.fontWeightFor("notifications"), Font.Bold)
             color: root.panelOpen
-                ? Theme.primary
-                : (NotifService.dnd ? Theme.textOnSurfaceVariant : Theme.primary)
+                ? Theme.accentFor("notifications")
+                : (NotifService.dnd ? Theme.textOnSurfaceVariant : Theme.accentFor("notifications"))
 
             Behavior on color {
                 ColorAnimation { duration: 140 }
@@ -79,6 +85,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
 
+        onPressed: root.parent.clearHighlight()
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
                 NotifService.toggleDnd();

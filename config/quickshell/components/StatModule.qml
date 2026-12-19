@@ -22,23 +22,28 @@ Item {
         spacing: Theme.spacingFor(root.metric)
 
         Text {
-            visible: root.icons
+            visible: root.icons && !Theme.formatHasIcon(root.metric)
             anchors.verticalCenter: parent.verticalCenter
             text: root.glyph
             font.family: Theme.monoFamily
-            font.pixelSize: Theme.px(root.metric, Theme.iconSize - 1)
+            font.pixelSize: Theme.px(root.metric, Theme.iconSizeFor(root.metric) - 1)
             color: root.accent
         }
 
         Text {
-            visible: !root.icons || root.displayMode !== 2
+            visible: Theme.hasFormat(root.metric) || !root.icons || root.displayMode !== 2
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignRight
-            width: Math.ceil(font.pixelSize * 2.5)
-            text: root.percentValue >= 0 ? (Math.round(root.percentValue) + "%") : "—"
-            font.family: Theme.fontFor(root.metric)
+            width: Math.min(Math.max(Math.ceil(font.pixelSize * 2.5), implicitWidth), Theme.maxWidthFor(root.metric, 220))
+            elide: Text.ElideRight
+            text: Theme.formatText(root.metric, {
+                value: root.percentValue >= 0 ? Math.round(root.percentValue) : "—",
+                percent: root.percentValue >= 0 ? Math.round(root.percentValue) : "—",
+                icon: root.glyph
+            }, root.percentValue >= 0 ? (Math.round(root.percentValue) + "%") : "—")
+            font.family: Theme.formatHasIcon(root.metric) ? Theme.monoFamily : Theme.fontFor(root.metric)
             font.pixelSize: Theme.px(root.metric, Theme.fontSize - 1)
-            font.weight: Font.Medium
+            font.weight: Theme.fontWeightFor(root.metric)
             color: Theme.textOnSurface
         }
     }

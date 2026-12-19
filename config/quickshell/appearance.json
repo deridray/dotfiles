@@ -1,36 +1,71 @@
 {
   "wallpaperDirectory": "~/wallpapers",
-  "wallpaperProvider": "awww",
+  "screenshotFreeze": true,
+  "screenshotAction": 0,
+  "fullscreenAction": 0,
+  "screenshotDirectory": "~/pictures/screenshots",
+  "screenshotFormat": "%Y-%m-%d_%H-%M-%S-%L",
+  "currentWallpaper": "/home/deridray/wallpapers/Castle.jpg",
   "wallpaperLayout": "grid",
   "wallpaperColumns": 4,
   "wallpaperPreviewSize": 180,
+  "shortcuts": {},
   "globalRadius": 16,
   "mangoRadiusSync": true,
   "globalOpacity": 0.7,
+  "closeIcon": true,
+  "animationsEnabled": true,
+  "animationsFollowMango": true,
   "globalAnimationSpeed": 1,
   "globalFont": "JetBrainsMono Nerd Font",
-  "globalFontSize": 14,
+  "globalFontSize": 16,
+  "globalFontWeight": 600,
   "globalBarHeight": 32,
   "globalSpacing": 4,
-  "globalMargin": 0,
+  "globalMargin": 4,
   "globalPadding": 8,
+  "gammaEnabled": false,
+  "gammaMaster": 1.15,
+  "gammaRed": 1,
+  "gammaGreen": 1,
+  "gammaBlue": 1,
+  "gammaBrightness": 1,
   "pinnedApps": [
     "osu-wine",
     "discord",
     "com.ayugram.desktop",
     "spotifast"
   ],
+  "pinnedEmojis": [
+    "💀",
+    "🌹",
+    "😭"
+  ],
   "layout": {
-    "barStyle": 1,
+    "barStyle": 0,
+    "dynamicIsland": 1,
+    "islandPlacement": 0,
     "barEdge": 0,
     "launcherX": 0,
-    "launcherY": 0,
+    "launcherY": 1,
     "launcherSize": 1,
     "dashboardX": 0,
+    "powerDirection": 0,
     "settingsX": 0,
+    "flyoutY": 2,
     "toastX": 0,
     "toastEdge": 0,
-    "lockMedia": 1
+    "lockBackdrop": 0,
+    "lockBox": 0,
+    "lockOutline": 0,
+    "lockField": 0,
+    "lockScale": 2,
+    "lockStats": 0,
+    "lockMedia": 1,
+    "hoverDashboard": 1,
+    "hoverControl": 1,
+    "hoverNotifications": 1,
+    "keepBarOnHover": 1
   },
   "barModules": [
     {
@@ -49,6 +84,11 @@
       "enabled": false
     },
     {
+      "id": "visualizer",
+      "zone": "right",
+      "enabled": true
+    },
+    {
       "id": "tray",
       "zone": "right",
       "enabled": true
@@ -56,12 +96,22 @@
     {
       "id": "ram",
       "zone": "right",
+      "enabled": false
+    },
+    {
+      "id": "language",
+      "zone": "right",
       "enabled": true
     },
     {
       "id": "network",
       "zone": "right",
       "enabled": true
+    },
+    {
+      "id": "bluetooth",
+      "zone": "right",
+      "enabled": false
     },
     {
       "id": "volume",
@@ -87,6 +137,11 @@
       "id": "media",
       "zone": "left",
       "enabled": true
+    },
+    {
+      "id": "recorder",
+      "zone": "right",
+      "enabled": true
     }
   ],
   "overrides": {
@@ -101,19 +156,100 @@
     },
     "launcher": {
       "rows1": 9,
-      "animationSpeed": 1
+      "animationSpeed": 1,
+      "clipboardSizing": 0
     },
     "media": {
       "blacklist": [
         "firefox",
         "chromium"
-      ]
+      ],
+      "icons": true,
+      "displayMode": 0
     },
     "dashboard": {
       "blacklist": [
         "firefox",
         "chromium"
-      ]
+      ],
+      "showDate": false,
+      "quickActionIconsOnly": true
+    },
+    "lockScreen": {
+      "blurStrength": 1,
+      "shade": 0.4,
+      "opacity": 0.5
+    },
+    "volume": {
+      "iconSize": 14
+    },
+    "battery": {
+      "iconSize": 14
+    },
+    "ram": {
+      "icons": true,
+      "displayMode": 0,
+      "iconSize": 16
+    },
+    "controlCenter": {
+      "tabOrder": [
+        "network",
+        "audio",
+        "power",
+        "bluetooth"
+      ],
+      "tabStyle": 1,
+      "showHeader": false,
+      "hiddenTabs": [],
+      "hideButtons": true
+    },
+    "powerManagement": {
+      "charging": {
+        "screen": 0,
+        "lid": "ignore",
+        "lock": 5
+      },
+      "battery": {
+        "lock": 5,
+        "lid": "suspend"
+      }
+    },
+    "tray": {
+      "icons": true
+    },
+    "language": {
+      "icons": false
+    },
+    "recorder": {
+      "rate": 5,
+      "quality": 3,
+      "duration": 2,
+      "codec": 3,
+      "alwaysShow": false,
+      "source": "screen",
+      "directory": "~/videos/recordings",
+      "audio": 0,
+      "bitrateMode": 3,
+      "separateFolders": true,
+      "restart": true,
+      "showHeader": false,
+      "icons": true,
+      "displayMode": 2
+    },
+    "notifications": {
+      "useIsland": false
+    },
+    "notificationCenter": {
+      "showHeader": false
+    },
+    "powerMenu": {
+      "showHeader": false
+    },
+    "visualizer": {
+      "desktopAudio": true,
+      "hideIdle": true,
+      "hideDesktopIdle": false,
+      "hideMediaIdle": false
     }
   }
 }

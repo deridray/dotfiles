@@ -21,4 +21,4 @@ allow_tearing=1
 #Languages
 xkb_rules_layout=us,ua,ru
 xkb_rules_variant=,
-xkb_rules_options=grp:alt_shift_toggle
+xkb_rules_options=grp:caps_toggle

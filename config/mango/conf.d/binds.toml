@@ -8,6 +8,7 @@ bind=SUPER,w,spawn,helium-browser
 # bind=SUPER,t,spawn,waypaper
 bind=SUPER,b,spawn,spotifast
 bind=SUPER,d,spawn,$HOME/.local/bin/quickshell ipc call launcher toggle
+bind=SUPER,period,spawn,$HOME/.local/bin/quickshell ipc call launcher openMode emoji
 bind=SUPER,p,spawn,$HOME/.local/bin/quickshell ipc call wallpaper toggle
 bind=SUPER,v,spawn,$HOME/.local/bin/quickshell ipc call clipboard toggle
 bind=SUPER,l,spawn,$HOME/.config/quickshell/session-action.sh lock
@@ -97,9 +98,23 @@ bind=SUPER,bracketleft,setmfact,-0.05
 bind=SUPER,bracketright,setmfact,+0.05
 bind=SUPER,r,switch_proportion_preset
 
+# QuickShell recorder
+bind=ALT,z,spawn,$HOME/.local/bin/quickshell ipc call recorder toggle
+bind=ALT,F1,spawn,$HOME/.local/bin/quickshell ipc call screenshot shadowplay
+bind=ALT,F5,spawn,$HOME/.local/bin/quickshell ipc call recorder overlay
+bind=ALT,F6,spawn,$HOME/.local/bin/quickshell ipc call recorder camera
+bind=ALT,F7,spawn,$HOME/.local/bin/quickshell ipc call recorder pause
+bind=ALT,F8,spawn,$HOME/.local/bin/quickshell ipc call recorder stream
+bind=ALT,F9,spawn,$HOME/.local/bin/quickshell ipc call recorder record
+bind=ALT+SHIFT,F10,spawn,$HOME/.local/bin/quickshell ipc call recorder replay
+bind=ALT,F10,spawn,$HOME/.local/bin/quickshell ipc call recorder saveReplay
+bind=ALT,F12,spawn,$HOME/.local/bin/quickshell ipc call recorder fps
+bind=ALT,r,spawn,$HOME/.local/bin/quickshell ipc call recorder performance
+bind=CTRL+ALT,m,spawn,$HOME/.local/bin/quickshell ipc call recorder microphone
+
 #Screenshots & Media
-bind=NONE,Print,spawn_shell,f=$(mktemp -t screenshot-XXXXXX.png) && grim "$f" && wl-copy < "$f" && rm -f "$f" && notify-send "screenshot" "area captured"
-bind=SUPER+SHIFT,s,spawn_shell,grim -g "$(slurp)" - | tee ~/pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy && notify-send "screenshot" "area captured"
+bind=NONE,Print,spawn,$HOME/.local/bin/quickshell ipc call screenshot fullscreen
+bind=SUPER+SHIFT,s,spawn,$HOME/.local/bin/quickshell ipc call screenshot toggle
 bind=NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-
 bind=NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+
 bind=NONE,XF86MonBrightnessUp,spawn,brightnessctl set +5%

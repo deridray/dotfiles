@@ -3,9 +3,32 @@
 import Quickshell
 import Quickshell.Io
 import "components"
-import "components" as Panels
+import "services"
 
 ShellRoot {
+    // Keep the gamma process alive when the dashboard is closed.
+    property var gammaService: GammaService
+    property var powerService: PowerService
+    PolkitPrompt {}
+    LazyLoader {
+        id: screenshot
+        ScreenshotTool {
+            onDismissed: screenshot.active = false
+        }
+    }
+    IpcHandler {
+        target: "screenshot"
+        function toggle(): void {
+            screenshot.active = true;
+            screenshot.item.toggle();
+        }
+        function shadowplay(): void { fullscreen(); }
+        function fullscreen(): void {
+            screenshot.active = true;
+            screenshot.item.fullscreen();
+        }
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -14,6 +37,9 @@ ShellRoot {
             screen: modelData
         }
     }
+
+    StatusFlyout {}
+    RecorderOverlay { screen: Quickshell.screens[0] ?? null }
 
     NotificationToasts {
         screen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
@@ -29,29 +55,24 @@ ShellRoot {
         function toggle(): void { launcher.toggle() }
         function open(): void { launcher.openMenu() }
         function openMode(mode: string): void { launcher.openMode(mode) }
-        function close(): void { launcher.close() }
-    }
-
-    LazyLoader {
-        id: history
-        active: false
-        ClipboardPanel {
-            onDismissed: history.active = false
-        }
+        function close(): void { if (!launcher.clipboardOpen) launcher.close() }
     }
 
     IpcHandler {
         target: "clipboard"
-        function toggle(): void { history.active = !history.active }
-        function open(): void { history.active = true }
-        function close(): void { history.active = false }
+        function toggle(): void {
+            if (launcher.clipboardOpen) launcher.close();
+            else launcher.openClipboard();
+        }
+        function open(): void { launcher.openClipboard() }
+        function close(): void { if (launcher.clipboardOpen) launcher.close() }
     }
 
     LazyLoader {
         id: wallpaper
         active: false
-        Panels.WallpaperSwitcher {
-            onOpenChanged: if (!open) wallpaper.active = false
+        WallpaperSwitcher {
+            onDismissed: if (!open) wallpaper.active = false
         }
     }
 
@@ -66,4 +87,5 @@ ShellRoot {
             wallpaper.item.open = true;
         }
     }
+
 }

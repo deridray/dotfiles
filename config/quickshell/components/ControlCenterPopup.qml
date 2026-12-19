@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import Quickshell.Networking
 import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
@@ -14,42 +13,37 @@ Panels.BarOverlay {
 
     layerName: "quickshell-control"
     panel: card
-    property bool open: false
+    property string requestedView: ""
+    readonly property bool notifications: card.alternate
+    readonly property bool controlsActive: visible && !notifications
+    onRequestedViewChanged: {
+        if (!requestedView) {
+            open = false;
+            return;
+        }
+        card.selectPage(requestedView === "notifications");
+        open = true;
+        card.forceActiveFocus();
+    }
+    onNotificationsChanged: if (notifications) expandedNetworkName = ""
     signal closedByPopup()
-    visible: open
+    visible: open || card.reveal > 0
     onDismissed: closedByPopup()
 
     onOpenChanged: {
         if (open) {
-            brightnessReadProc.running = true;
             card.enter();
             card.forceActiveFocus();
         } else {
             expandedNetworkName = "";
+            card.leave();
         }
     }
 
     property string expandedNetworkName: ""
-    property int brightnessPct: -1
-
-    Process {
-        id: brightnessReadProc
-        command: ["brightnessctl", "-m", "info"]
-        stdout: SplitParser {
-            splitMarker: "\n"
-            onRead: line => {
-                const parts = line.trim().split(",");
-                if (parts.length >= 4) {
-                    const val = parseInt(parts[3].replace("%", ""), 10);
-                    if (!isNaN(val)) popup.brightnessPct = val;
-                }
-            }
-        }
-    }
-
     // Track all audio nodes so volumes/mutes remain reactive
     readonly property var audioNodes: {
-        if (!popup.open || ControlService.activeTab !== "audio") return [];
+        if (!popup.controlsActive || ControlService.activeTab !== "audio") return [];
         const list = Pipewire.nodes.values;
         if (!list) return [];
         const res = [];
@@ -111,7 +105,7 @@ Panels.BarOverlay {
     }
 
     readonly property var sortedWifiNetworks: {
-        if (!popup.open || ControlService.activeTab !== "network") return [];
+        if (!popup.controlsActive || ControlService.activeTab !== "network") return [];
         if (!wifiDevice || !wifiDevice.networks) return [];
         const nets = wifiDevice.networks.values;
         if (!nets) return [];
@@ -130,7 +124,7 @@ Panels.BarOverlay {
     readonly property BluetoothAdapter btAdapter: Bluetooth.defaultAdapter
 
     readonly property var sortedBtDevices: {
-        if (!popup.open || ControlService.activeTab !== "bluetooth") return [];
+        if (!popup.controlsActive || ControlService.activeTab !== "bluetooth") return [];
         const devs = btAdapter && btAdapter.devices ? btAdapter.devices.values : Bluetooth.devices.values;
         if (!devs) return [];
         const copy = [];
@@ -156,39 +150,55 @@ Panels.BarOverlay {
         return h > 0 ? (h + "h " + m + "m") : (m + "m");
     }
 
-    readonly property var tabs: ["network", "bluetooth", "audio", "power"]
+    readonly property var tabs: ControlService.tabs
 
-    Timer {
-        id: brightnessTimer
-        interval: 60
-        onTriggered: Quickshell.execDetached(["brightnessctl", "set", popup.brightnessPct + "%"])
-    }
-
-    PanelCard {
+    SwitchingCard {
         id: card
-        section: "controlCenter"
+        output: popup.screen
+        keepBar: Theme.keepBarFor(islandId)
+        sourceModule: alternate ? "notifications" : ControlService.sourceModule
+        section: alternate ? "notificationCenter" : "controlCenter"
         readonly property int inset: Math.max(12, Theme.paddingFor(section) * 2)
         x: popup.panelX
         y: popup.panelY
         width: Math.min(parent.width - 12, Math.max(500, Math.min(660, Theme.fontSizeFor(section) * 36)))
-        implicitHeight: Math.min(560, popup.availableHeight, contentCol.implicitHeight + inset * 2)
+        height: Math.min(560, popup.availableHeight, (alternate ? inbox : contentCol).implicitHeight + inset * 2)
+        enabled: popup.open
         focus: popup.open
-        Keys.onEscapePressed: popup.closedByPopup()
+        Keys.onPressed: event => {
+            const action = Keybindings.action(popup.notifications ? "Notifications" : "Controls", event);
+            if (action === "close") popup.closedByPopup();
+            else if (action === "dnd") NotifService.toggleDnd();
+            else if (action === "clearAll") NotifService.clearAll();
+            else if (ControlService.defaults.includes(action)) ControlService.activeTab = action;
+        }
 
+        NotificationCenterPopup {
+            id: inbox
+            visible: card.alternate
+            anchors.fill: parent
+            anchors.margins: card.inset
+            onDismissRequested: popup.closedByPopup()
+        }
         ColumnLayout {
             id: contentCol
+            visible: !card.alternate
             anchors.fill: parent
             anchors.margins: card.inset
             spacing: 8
             Panels.ConsoleHeader {
                 section: "controlCenter"
-                title: "control"
+                title: popup.tabs.includes(ControlService.activeTab) ? "control" : ControlService.activeTab
                 onDismissed: popup.closedByPopup()
             }
             ChoiceStrip {
+                visible: popup.tabs.length > 1
                 Layout.fillWidth: true
                 section: "controlCenter"
-                choices: ["󰤨  network", "󰂯  bluetooth", "󰕾  audio", "󰁹  power"]
+                selectOnHover: popup.open && !popup.notifications && Theme.layout.hoverControl === 1
+                choices: popup.tabs
+                glyphs: ControlService.options.tabStyle === 2 ? [] : popup.tabs.map(id => ControlService.glyphs[id])
+                iconsOnly: ControlService.options.tabStyle === 1
                 selected: popup.tabs.indexOf(ControlService.activeTab)
                 onPicked: i => ControlService.activeTab = popup.tabs[i]
             }
@@ -206,8 +216,15 @@ Panels.BarOverlay {
                 Loader {
                     id: page
                     width: tabFlick.width
-                    active: popup.open
-                    sourceComponent: [networkPage, bluetoothPage, audioPage, powerPage][popup.tabs.indexOf(ControlService.activeTab)] || networkPage
+                    active: popup.controlsActive
+                    sourceComponent: {
+                        switch (ControlService.activeTab) {
+                        case "bluetooth": return bluetoothPage;
+                        case "audio": return audioPage;
+                        case "power": return powerPage;
+                        default: return networkPage;
+                        }
+                    }
                     onLoaded: tabFlick.contentY = 0
                 }
             }
@@ -223,10 +240,11 @@ Panels.BarOverlay {
                 delegate: RowLayout {
                     required property var modelData
                     Layout.fillWidth: true
-                    DashMono {
+                    IconLabel {
                         section: "controlCenter"
                         Layout.fillWidth: true
-                        text: "󰈀  " + modelData.name
+                        glyph: ""
+                        text: modelData.name
                     }
                     DashMono {
                         section: "controlCenter"
@@ -266,7 +284,9 @@ Panels.BarOverlay {
                         spacing: 12
                         DashMono {
                             section: "controlCenter"
-                            text: modelData.signalStrength >= 0.75 ? "󰤨" : modelData.signalStrength >= 0.5 ? "󰤥" : modelData.signalStrength >= 0.25 ? "󰤢" : "󰤟"
+                            text: ""
+                            font.family: Theme.barIconFamily
+                            opacity: 0.58 + 0.42 * Math.min(1, modelData.signalStrength / 0.75)
                             color: modelData.connected ? Theme.primary : Theme.textOnSurfaceVariant
                         }
                         ColumnLayout {
@@ -278,11 +298,12 @@ Panels.BarOverlay {
                                 text: modelData.name
                                 color: modelData.connected ? Theme.primary : Theme.textOnSurface
                             }
-                            DashMono {
+                            IconLabel {
                                 section: "controlCenter"
                                 Layout.fillWidth: true
                                 font.pixelSize: Theme.px("controlCenter", 11)
-                                text: (wifi.secured ? "󰌾  " : "") + (modelData.stateChanging
+                                glyph: wifi.secured ? "" : ""
+                                text: (modelData.stateChanging
                                     ? ConnectionState.toString(modelData.state) + "..."
                                     : modelData.connected ? "connected" : modelData.known ? "saved" : WifiSecurityType.toString(modelData.security))
                                 color: Theme.textOnSurfaceVariant
@@ -363,7 +384,9 @@ Panels.BarOverlay {
                     spacing: 12
                     DashMono {
                         section: "controlCenter"
-                        text: modelData.connected ? "󰂱" : modelData.paired ? "󰂯" : "󰂰"
+                        text: ""
+                        font.family: "Font Awesome 7 Brands"
+                        opacity: modelData.connected || modelData.paired ? 1 : 0.65
                         color: modelData.connected ? Theme.primary : Theme.textOnSurfaceVariant
                     }
                     ColumnLayout {
@@ -421,7 +444,7 @@ Panels.BarOverlay {
                 color: Theme.textOnSurfaceVariant
             }
             Repeater {
-                model: ["󰕾  output", "󰍬  input", "󰎆  applications"]
+                model: ["output", "input", "applications"]
                 delegate: ColumnLayout {
                     id: group
                     required property int index
@@ -431,7 +454,7 @@ Panels.BarOverlay {
                     visible: channels.length > 0
                     spacing: 6
                     DashRule { visible: group.index > 0 }
-                    DashMono { section: "controlCenter"; text: group.modelData; color: Theme.textOnSurfaceVariant }
+                    IconLabel { section: "controlCenter"; glyph: ["", "", ""][group.index]; text: group.modelData; color: Theme.textOnSurfaceVariant }
                     Repeater {
                         model: group.channels
                         delegate: Panels.AudioChannel {}
@@ -450,32 +473,30 @@ Panels.BarOverlay {
             readonly property var profiles: [PowerProfile.PowerSaver, PowerProfile.Balanced, PowerProfile.Performance]
             spacing: 10
             RowLayout {
-                visible: popup.brightnessPct >= 0
+                visible: Indicators.brightnessPercent >= 0
                 Layout.fillWidth: true
                 spacing: 16
-                DashMono { section: "controlCenter"; text: "󰃠  brightness" }
+                IconLabel { section: "controlCenter"; glyph: ""; text: "brightness" }
                 SettingSlider {
                     Layout.fillWidth: true
                     from: 5
                     to: 100
-                    value: popup.brightnessPct
-                    onEdited: v => {
-                        popup.brightnessPct = v;
-                        if (!brightnessTimer.running) brightnessTimer.start();
-                    }
+                    value: Indicators.brightnessPercent
+                    onEdited: value => Indicators.setBrightness(value)
                 }
                 DashMono {
                     section: "controlCenter"
                     Layout.preferredWidth: font.pixelSize * 3
                     horizontalAlignment: Text.AlignRight
-                    text: popup.brightnessPct + "%"
+                    text: Indicators.brightnessPercent + "%"
                 }
             }
             DashMono { section: "controlCenter"; text: "power profile"; color: Theme.textOnSurfaceVariant }
             ChoiceStrip {
                 section: "controlCenter"
                 Layout.fillWidth: true
-                choices: PowerProfiles.hasPerformanceProfile ? ["󰌪  saver", "󰾅  balanced", "󰓅  performance"] : ["󰌪  saver", "󰾅  balanced"]
+                glyphs: ["", "", ""]
+                choices: PowerProfiles.hasPerformanceProfile ? ["saver", "balanced", "performance"] : ["saver", "balanced"]
                 selected: power.profiles.indexOf(PowerProfiles.profile)
                 onPicked: i => PowerProfiles.profile = power.profiles[i]
             }
@@ -489,7 +510,7 @@ Panels.BarOverlay {
                 id: battery
                 RowLayout {
                     Layout.fillWidth: true
-                    DashMono { section: "controlCenter"; Layout.fillWidth: true; text: "󰁹  " + (power.bat?.model || "battery") }
+                    IconLabel { section: "controlCenter"; Layout.fillWidth: true; glyph: Theme.batteryGlyph(Math.round(battery.charge), power.bat?.state); text: power.bat?.model || "battery" }
                     DashMono { section: "controlCenter"; text: Math.round(battery.charge) + "%"; color: Theme.primary }
                 }
                 Rectangle {

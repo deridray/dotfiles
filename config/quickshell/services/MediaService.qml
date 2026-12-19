@@ -19,10 +19,6 @@ Singleton {
         ?? players.find(p => p.isPlaying)
         ?? players.find(p => p.dbusName === lastPlaying)
         ?? players[0] ?? null
-    readonly property var barPlayer: players.find(p => p.dbusName === selectedName)
-        ?? players.find(p => p.isPlaying)
-        ?? players.find(p => p.dbusName === lastPlaying)
-        ?? players[0] ?? null
 
     onPlayersChanged: {
         if (!players.some(p => p.dbusName === selectedName)) selectedName = "";
@@ -39,13 +35,13 @@ Singleton {
         }
     }
 
-    function cycle(delta: int, surface: string): void {
+    function cycle(delta: int): void {
         const count = players.length;
         if (count < 2) return;
         selectedName = players[(players.indexOf(player) + delta + count) % count].dbusName;
     }
 
-    function toggle(surface: string): void {
+    function toggle(): void {
         const current = player;
         if (!current?.canTogglePlaying) return;
         selectedName = current.dbusName;
@@ -64,7 +60,7 @@ Singleton {
         onTriggered: root.pendingName = ""
     }
 
-    function skip(delta: int, surface: string): void {
+    function skip(delta: int): void {
         const current = player;
         if (!current || !(delta > 0 ? current.canGoNext : current.canGoPrevious)) return;
         selectedName = current.dbusName;

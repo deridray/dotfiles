@@ -6,7 +6,7 @@ gap_outer_vertical=8
 
 #Borders
 border_px=2
-border_radius=0
+border_radius=16
 no_border_when_single=1
 no_radius_when_single=0
 

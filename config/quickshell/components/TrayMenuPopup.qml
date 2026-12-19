@@ -16,7 +16,6 @@ Panels.BarOverlay {
     property string headerTitle: ""
     property var rootMenu: null
     property var menuStack: []
-    property bool open: false
     property bool ready: false
 
     signal closedByPopup()
@@ -62,6 +61,7 @@ Panels.BarOverlay {
         menuStack = [];
         ready = false;
         open = false;
+        menuBox.snap(false);
         rootMenu = null;
         anchorItem = null;
         closedByPopup();
@@ -107,14 +107,19 @@ Panels.BarOverlay {
     PanelCard {
         id: menuBox
         section: "trayMenu"
+        output: popup.screen
+        sourceModule: "tray"
         readonly property int inset: Math.max(10, Theme.paddingFor(section) + 4)
         x: popup.panelX
         y: popup.panelY
         width: Math.min(parent.width - 12, Math.max(290, Theme.fontSizeFor(section) * 22))
         implicitHeight: Math.min(460, popup.availableHeight, menuCol.implicitHeight + inset * 2)
         focus: popup.visible
-        Keys.onEscapePressed: popup.menuStack.length ? popup.popSubmenu() : popup.closeMenu()
-        Keys.onLeftPressed: popup.popSubmenu()
+        Keys.onPressed: event => {
+            const action = Keybindings.action("Tray",event);
+            if (action === "close") popup.menuStack.length ? popup.popSubmenu() : popup.closeMenu();
+            else if (action === "back") popup.popSubmenu();
+        }
 
         ColumnLayout {
             id: menuCol
@@ -122,21 +127,24 @@ Panels.BarOverlay {
             anchors.margins: menuBox.inset
             spacing: 3
             RowLayout {
+                id: trayHeader
+                visible: Theme.headerVisible("trayMenu") || popup.menuStack.length > 0
                 Layout.fillWidth: true
                 DashMono {
+                    visible: Theme.headerVisible("trayMenu")
                     section: "trayMenu"
                     Layout.fillWidth: true
                     font.bold: true
                     color: Theme.primary
                     text: "> " + (popup.menuStack.length ? popup.currentMenu?.text || "menu" : popup.headerTitle || "tray")
                 }
-                DashCommand {
+                Panels.CloseCommand {
                     section: "trayMenu"
-                    text: popup.menuStack.length ? "󰁍  back" : "󰅖"
+                    backText: popup.menuStack.length ? "󰁍  back" : ""
                     onTriggered: popup.menuStack.length ? popup.popSubmenu() : popup.closeMenu()
                 }
             }
-            DashRule {}
+            DashRule { visible: trayHeader.visible }
             Flickable {
                 id: scroll
                 Layout.fillWidth: true

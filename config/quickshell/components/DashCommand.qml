@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../services"
 
-DashMono {
+IconLabel {
     id: command
     signal triggered()
     verticalAlignment: Text.AlignVCenter

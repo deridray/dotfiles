@@ -54,16 +54,9 @@ Item {
     readonly property bool wifiDisabled: hasWifi && !Networking.wifiEnabled && !wiredConnected
 
     readonly property string networkIcon: {
-        if (connectedWifi) {
-            const s = signalStrength;
-            if (s >= 0.75) return "󰤨";
-            if (s >= 0.5) return "󰤥";
-            if (s >= 0.25) return "󰤢";
-            return "󰤟";
-        }
-        if (wiredConnected) return "󰈀";
-        if (hasWifi && !Networking.wifiEnabled) return "󰤭";
-        return "󰤯";
+        if (connectedWifi) return "";
+        if (wiredConnected) return "";
+        return wifiDisabled ? "󰤭" : "󰤯";
     }
 
     visible: hasWifi || wiredDevices.length > 0
@@ -72,7 +65,7 @@ Item {
     implicitHeight: Theme.barHeight - 8
 
     ModuleLine {
-        hovered: mouseArea.containsMouse
+        hovered: root.parent?.lineHovered ?? false
     }
 
     Row {
@@ -86,16 +79,20 @@ Item {
         }
 
         Text {
-            visible: root.icons
+            visible: root.icons && !Theme.formatHasIcon("network")
             anchors.verticalCenter: parent.verticalCenter
             text: root.networkIcon
-            font.family: Theme.monoFamily
-            font.pixelSize: Theme.px("network", Theme.iconSize)
+            font.family: root.isConnected ? Theme.barIconFamily : Theme.monoFamily
+            // Font Awesome Free has one Wi-Fi glyph. Keep signal feedback through brightness.
+            opacity: !root.connectedWifi || root.signalStrength >= 0.75 ? 1
+                : root.signalStrength >= 0.5 ? 0.86 : root.signalStrength >= 0.25 ? 0.72 : 0.58
+            Behavior on opacity { NumberAnimation { duration: 150 } }
+            font.pixelSize: Theme.px("network", Theme.iconSizeFor("network"))
             color: root.controlOpen
-                ? Theme.primary
+                ? Theme.accentFor("network")
                 : (root.wifiDisabled
                     ? Theme.error
-                    : (root.isConnected ? Theme.primary : Theme.textOnSurfaceVariant))
+                    : (root.isConnected ? Theme.accentFor("network") : Theme.textOnSurfaceVariant))
 
             Behavior on color {
                 ColorAnimation { duration: 150 }
@@ -103,10 +100,10 @@ Item {
         }
 
         Text {
-            visible: !root.icons || root.displayMode !== 0
+            visible: Theme.hasFormat("network") || !root.icons || root.displayMode !== 0
             anchors.verticalCenter: parent.verticalCenter
             textFormat: Text.PlainText
-            text: {
+            readonly property string defaultText: {
                 if (root.connectedWifi) {
                     if (root.displayMode === 2) return root.connectedWifi.name;
                     if (root.displayMode === 3) return Math.round(root.signalStrength * 100) + "%";
@@ -114,11 +111,18 @@ Item {
                 }
                 return root.wiredConnected ? "wired" : root.wifiDisabled ? "off" : "offline";
             }
-            width: Math.min(implicitWidth, 140)
+            text: Theme.formatText("network", {
+                name: root.connectedWifi?.name || (root.wiredConnected ? "wired" : ""),
+                signal: root.signalStrength >= 0 ? Math.round(root.signalStrength * 100) : 0,
+                state: root.isConnected ? "connected" : root.wifiDisabled ? "disabled" : "offline",
+                icon: root.networkIcon
+            }, defaultText)
+            width: Math.min(implicitWidth, Theme.maxWidthFor("network", 140))
             elide: Text.ElideRight
-            font.family: Theme.fontFor("network")
+            font.family: Theme.formatHasIcon("network") ? Theme.monoFamily : Theme.fontFor("network")
             font.pixelSize: Theme.px("network", Theme.fontSize - 1)
-            color: root.controlOpen ? Theme.primary : Theme.textOnSurface
+            font.weight: Theme.fontWeightFor("network")
+            color: root.controlOpen ? Theme.accentFor("network") : Theme.textOnSurface
         }
     }
 
@@ -129,6 +133,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
 
+        onPressed: root.parent.clearHighlight()
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
                 if (root.hasWifi) Networking.wifiEnabled = !Networking.wifiEnabled;

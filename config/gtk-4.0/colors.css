@@ -3,19 +3,19 @@
 * Generated with Matugen
 */
 
-@define-color accent_color #ceca75;
-@define-color accent_fg_color #1d1d00;
-@define-color accent_bg_color #ceca75;
-@define-color window_bg_color #14140c;
-@define-color window_fg_color #e6e2d5;
-@define-color headerbar_bg_color #14140c;
-@define-color headerbar_fg_color #e6e2d5;
-@define-color popover_bg_color #14140c;
-@define-color popover_fg_color #e6e2d5;
-@define-color view_bg_color #14140c;
-@define-color view_fg_color #e6e2d5;
-@define-color card_bg_color #14140c;
-@define-color card_fg_color #e6e2d5;
+@define-color accent_color #ffb68f;
+@define-color accent_fg_color #331100;
+@define-color accent_bg_color #ffb68f;
+@define-color window_bg_color #1a120d;
+@define-color window_fg_color #f0dfd8;
+@define-color headerbar_bg_color #1a120d;
+@define-color headerbar_fg_color #f0dfd8;
+@define-color popover_bg_color #1a120d;
+@define-color popover_fg_color #f0dfd8;
+@define-color view_bg_color #1a120d;
+@define-color view_fg_color #f0dfd8;
+@define-color card_bg_color #1a120d;
+@define-color card_fg_color #f0dfd8;
 @define-color sidebar_bg_color @window_bg_color;
 @define-color sidebar_fg_color @window_fg_color;
 @define-color sidebar_border_color @window_bg_color;

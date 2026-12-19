@@ -1,105 +1,105 @@
--- Source: /home/deridray/dotfiles/home/wallpapers/forest.jpg
+-- Source: /home/deridray/wallpapers/Castle.jpg
 
-image = "/home/deridray/dotfiles/home/wallpapers/forest.jpg"
+image = "/home/deridray/wallpapers/Castle.jpg"
 
 
-background = "rgba(0e1514ff)"
+background = "rgba(1a120dff)"
 
 error = "rgba(ffb4abff)"
 
 error_container = "rgba(93000aff)"
 
-inverse_on_surface = "rgba(2b3231ff)"
+inverse_on_surface = "rgba(382e29ff)"
 
-inverse_primary = "rgba(00696bff)"
+inverse_primary = "rgba(8d4e2aff)"
 
-inverse_surface = "rgba(dde4e3ff)"
+inverse_surface = "rgba(f0dfd8ff)"
 
-on_background = "rgba(dde4e3ff)"
+on_background = "rgba(f0dfd8ff)"
 
 on_error = "rgba(690005ff)"
 
 on_error_container = "rgba(ffdad6ff)"
 
-on_primary = "rgba(003737ff)"
+on_primary = "rgba(532201ff)"
 
-on_primary_container = "rgba(9cf1f2ff)"
+on_primary_container = "rgba(ffdbcaff)"
 
-on_primary_fixed = "rgba(002020ff)"
+on_primary_fixed = "rgba(331100ff)"
 
-on_primary_fixed_variant = "rgba(004f50ff)"
+on_primary_fixed_variant = "rgba(703714ff)"
 
-on_secondary = "rgba(1b3435ff)"
+on_secondary = "rgba(432b1dff)"
 
-on_secondary_container = "rgba(cce8e8ff)"
+on_secondary_container = "rgba(ffdbcaff)"
 
-on_secondary_fixed = "rgba(041f20ff)"
+on_secondary_fixed = "rgba(2b160aff)"
 
-on_secondary_fixed_variant = "rgba(324b4bff)"
+on_secondary_fixed_variant = "rgba(5c4132ff)"
 
-on_surface = "rgba(dde4e3ff)"
+on_surface = "rgba(f0dfd8ff)"
 
-on_surface_variant = "rgba(bec8c8ff)"
+on_surface_variant = "rgba(d7c2b9ff)"
 
-on_tertiary = "rgba(1d314bff)"
+on_tertiary = "rgba(343108ff)"
 
-on_tertiary_container = "rgba(d4e3ffff)"
+on_tertiary_container = "rgba(ebe5abff)"
 
-on_tertiary_fixed = "rgba(051c35ff)"
+on_tertiary_fixed = "rgba(1e1c00ff)"
 
-on_tertiary_fixed_variant = "rgba(344863ff)"
+on_tertiary_fixed_variant = "rgba(4b481dff)"
 
-outline = "rgba(899392ff)"
+outline = "rgba(9f8d84ff)"
 
-outline_variant = "rgba(3f4948ff)"
+outline_variant = "rgba(52443dff)"
 
-primary = "rgba(80d4d5ff)"
+primary = "rgba(ffb68fff)"
 
-primary_container = "rgba(004f50ff)"
+primary_container = "rgba(703714ff)"
 
-primary_fixed = "rgba(9cf1f2ff)"
+primary_fixed = "rgba(ffdbcaff)"
 
-primary_fixed_dim = "rgba(80d4d5ff)"
+primary_fixed_dim = "rgba(ffb68fff)"
 
 scrim = "rgba(000000ff)"
 
-secondary = "rgba(b0cccbff)"
+secondary = "rgba(e6beabff)"
 
-secondary_container = "rgba(324b4bff)"
+secondary_container = "rgba(5c4132ff)"
 
-secondary_fixed = "rgba(cce8e8ff)"
+secondary_fixed = "rgba(ffdbcaff)"
 
-secondary_fixed_dim = "rgba(b0cccbff)"
+secondary_fixed_dim = "rgba(e6beabff)"
 
 shadow = "rgba(000000ff)"
 
-source_color = "rgba(283636ff)"
+source_color = "rgba(804a2bff)"
 
-surface = "rgba(0e1514ff)"
+surface = "rgba(1a120dff)"
 
-surface_bright = "rgba(343a3aff)"
+surface_bright = "rgba(413732ff)"
 
-surface_container = "rgba(1a2121ff)"
+surface_container = "rgba(271e19ff)"
 
-surface_container_high = "rgba(252b2bff)"
+surface_container_high = "rgba(322823ff)"
 
-surface_container_highest = "rgba(2f3636ff)"
+surface_container_highest = "rgba(3d332eff)"
 
-surface_container_low = "rgba(161d1dff)"
+surface_container_low = "rgba(221a15ff)"
 
-surface_container_lowest = "rgba(090f0fff)"
+surface_container_lowest = "rgba(140c09ff)"
 
-surface_dim = "rgba(0e1514ff)"
+surface_dim = "rgba(1a120dff)"
 
-surface_tint = "rgba(80d4d5ff)"
+surface_tint = "rgba(ffb68fff)"
 
-surface_variant = "rgba(3f4948ff)"
+surface_variant = "rgba(52443dff)"
 
-tertiary = "rgba(b3c8e9ff)"
+tertiary = "rgba(cec891ff)"
 
-tertiary_container = "rgba(344863ff)"
+tertiary_container = "rgba(4b481dff)"
 
-tertiary_fixed = "rgba(d4e3ffff)"
+tertiary_fixed = "rgba(ebe5abff)"
 
-tertiary_fixed_dim = "rgba(b3c8e9ff)"
+tertiary_fixed_dim = "rgba(cec891ff)"
 

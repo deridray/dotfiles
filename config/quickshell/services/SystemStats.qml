@@ -22,8 +22,20 @@ Singleton {
     property string gpuName: ""
 
     property int dashboards: 0
-    readonly property bool gpuRequested: dashboards > 0 ||
-        Theme.barModules.some(m => m.enabled && m.id === "gpu")
+    readonly property bool locker: !!Quickshell.env("QS_LOCK_ACTION")
+    readonly property bool cpuRequested: locker ? Theme.layout.lockStats !== 1 :
+        dashboards > 0 || Theme.barModules.some(m => m.enabled && m.id === "cpu")
+    readonly property bool memoryRequested: locker ? Theme.layout.lockStats !== 1 :
+        dashboards > 0 || Theme.barModules.some(m => m.enabled && m.id === "ram")
+    readonly property bool gpuRequested: !locker && (dashboards > 0 ||
+        Theme.barModules.some(m => m.enabled && m.id === "gpu"))
+
+    onDashboardsChanged: {
+        if (dashboards === 1) {
+            cpu.reload();
+            memory.reload();
+        }
+    }
 
     property real prevCpuTotal: -1
     property real prevCpuIdle: 0
@@ -109,10 +121,10 @@ Singleton {
     Timer {
         interval: 2000
         repeat: true
-        running: true
+        running: root.cpuRequested || root.memoryRequested
         onTriggered: {
-            cpu.reload();
-            memory.reload();
+            if (root.cpuRequested) cpu.reload();
+            if (root.memoryRequested) memory.reload();
         }
     }
 

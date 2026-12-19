@@ -17,11 +17,10 @@ chmod +x ./install.sh
 ### packages:
 ```
 # main pkgs
-paru -Syu --needed stow helium-browser-bin kitty foot thunar yazi neovim sddm mangowm swayidle awww waypaper hyprlock hyprpicker gnome-keyring polkit-gnome rofi waybar matugen btop mission-center swaync fastfetch nano xarchiver ncdu flatpak mpv qimgv better-control pavucontrol fish starship nwg-look nwg-displays nwg-clipman
+paru -Syu --needed stow librewolf-bin helium-browser-bin kitty foot thunar yazi neovim sddm mangowm awww matugen btop mission-center fastfetch nano xarchiver ncdu flatpak mpv qimgv fish starship nwg-look nwg-displays
 
 # drivers and libraries
-paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskie bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick libqalculate aubio libcava evolution-data-server luarocks playerctl openssh
-
+paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskr bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick luarocks playerctl openssh
 # themes and fonts
 paru -Syu --needed adw-gtk-theme noto-fonts noto-fonts-emoji ttf-font-awesome ttf-jetbrains-mono-nerd ttf-google-sans papirus-icon-theme bibata-cursor-theme-bin ttf-rubik-vf ttf-material-symbols-variable-git ttf-roboto inter-font
  

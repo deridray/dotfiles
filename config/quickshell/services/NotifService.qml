@@ -134,6 +134,7 @@ Singleton {
         item.hovered = hovered;
         if (!hovered && item.deadlineMs > 0)
             item.deadlineMs = Date.now() + computeDurationMs(item.notification);
+        scheduleExpiry();
     }
 
     function clearAll(): void {
@@ -158,32 +159,35 @@ Singleton {
 
     function togglePanel(): void {
         panelOpen = !panelOpen;
+        if (panelOpen) ControlService.close();
+    }
+
+    onActiveToastsChanged: scheduleExpiry()
+
+    function scheduleExpiry(): void {
+        let next = Infinity;
+        for (const item of activeToasts) {
+            if (!item.hovered && item.deadlineMs > 0)
+                next = Math.min(next, item.deadlineMs);
+        }
+        if (next === Infinity) {
+            expireTimer.stop();
+            return;
+        }
+        expireTimer.interval = Math.max(1, next - Date.now());
+        expireTimer.restart();
     }
 
     Timer {
         id: expireTimer
-        interval: 250
-        repeat: true
-        running: root.activeToasts.length > 0
         onTriggered: {
-            const nowMs = Date.now();
-            const expired = [];
-            const kept = [];
-            for (let i = 0; i < root.activeToasts.length; i++) {
-                const item = root.activeToasts[i];
-                if (!item.hovered && item.deadlineMs > 0 && nowMs >= item.deadlineMs) {
-                    expired.push(item);
-                } else {
-                    kept.push(item);
-                }
-            }
-            if (expired.length > 0) {
-                root.activeToasts = kept;
-                for (let j = 0; j < expired.length; j++) {
-                    const n = expired[j].notification;
-                    if (n && n.transient) n.expire();
-                }
-            }
+            const now = Date.now();
+            const expired = root.activeToasts.filter(item =>
+                !item.hovered && item.deadlineMs > 0 && item.deadlineMs <= now);
+            if (!expired.length) root.scheduleExpiry();
+            else root.activeToasts = root.activeToasts.filter(item => !expired.includes(item));
+            for (const item of expired)
+                if (item.notification?.transient) item.notification.expire();
         }
     }
 

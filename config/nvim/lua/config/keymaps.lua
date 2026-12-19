@@ -1,32 +1,27 @@
--- ~/.config/nvim/lua/config/keymaps.lua
 local map = vim.keymap.set
+local opts = { silent = true }
 
--- quick save and exit
-map("n", "<leader>w", "<cmd>w<cr>", { desc = "save file" })
-map("n", "<leader>q", "<cmd>q<cr>", { desc = "close window" })
-map("n", "<leader>wq", "<cmd>wq<cr>", { desc = "save and exit" })
-map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "close all nvim" })
-
--- convenient navigation between splits (ctrl + hjkl)
-map("n", "<C-h>", "<C-w>h", { desc = "move left" })
-map("n", "<C-j>", "<C-w>j", { desc = "move down" })
-map("n", "<C-k>", "<C-w>k", { desc = "move up" })
-map("n", "<C-l>", "<C-w>l", { desc = "move right" })
-
--- move selected lines in visual mode (shift + j / k)
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "move block down" })
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "move block up" })
-
--- remove search highlight on esc
-map("n", "<Esc>", "<cmd>nohlsearch<cr>")
-
--- auto-load session if nvim opened in directory without arguments
-vim.api.nvim_create_autocmd("VimEnter", {
-  group = vim.api.nvim_create_augroup("restore_session", { clear = true }),
-  nested = true,
-  callback = function()
-    if vim.fn.argc() == 0 and not vim.g.started_with_stdin then
-      require("persistence").load()
-    end
-  end,
-})
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", opts)
+map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save" })
+map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit window" })
+map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and quit window" })
+map("n", "<leader>Q", "<cmd>qa<CR>", { desc = "Quit Neovim" })
+map("n", "<C-h>", "<C-w>h", opts)
+map("n", "<C-j>", "<C-w>j", opts)
+map("n", "<C-k>", "<C-w>k", opts)
+map("n", "<C-l>", "<C-w>l", opts)
+map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+map("n", "<leader>e", "<cmd>Neotree toggle reveal<CR>", { desc = "Toggle file tree" })
+map("n", "<leader>xx", vim.diagnostic.setqflist, { desc = "Diagnostics to quickfix" })
+map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
+map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
+map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
+map("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
+map("n", "gr", vim.lsp.buf.references, { desc = "Find references" })
+map("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
+map("n", "<leader>f", function() require("conform").format({ async = true, lsp_format = "fallback" }) end, { desc = "Format buffer" })
+map("n", "<leader>ai", "<cmd>Copilot toggle<CR>", { desc = "Toggle inline AI" })

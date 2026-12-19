@@ -5,7 +5,10 @@ import "../services"
 RowLayout {
     id: strip
     property string section: "settings"
+    property bool selectOnHover: false
+    property bool iconsOnly: false
     property bool preserveCase: false
+    property var glyphs: []
     required property var choices
     required property int selected
     signal picked(int index)
@@ -17,18 +20,22 @@ RowLayout {
             id: option
             required property int index
             required property string modelData
+            Accessible.name: modelData
+            Accessible.role: Accessible.Button
+            Accessible.onPressAction: strip.picked(index)
             readonly property bool active: strip.selected === index
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             implicitHeight: Math.max(32, label.implicitHeight + 12)
 
-            DashMono {
+            IconLabel {
+                glyph: strip.glyphs[option.index] ?? ""
                 id: label
                 section: strip.section
                 anchors.centerIn: parent
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: strip.preserveCase ? option.modelData : option.modelData.toLowerCase()
+                text: strip.iconsOnly && glyph ? "" : strip.preserveCase ? option.modelData : option.modelData.toLowerCase()
                 font.bold: option.active
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: 10
@@ -43,6 +50,7 @@ RowLayout {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
+                onEntered: if (strip.selectOnHover && !option.active) strip.picked(option.index)
                 onClicked: strip.picked(option.index)
             }
         }

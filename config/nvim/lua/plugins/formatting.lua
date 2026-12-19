@@ -1,19 +1,22 @@
 return {
   {
     "stevearc/conform.nvim",
-    event = { "BufWritePre" },
     cmd = { "ConformInfo" },
+    keys = { { "<leader>f", function() require("conform").format({ async = true, lsp_format = "fallback" }) end, desc = "Format buffer" } },
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
-        python = { "isort", "black" },
-        javascript = { "prettierd", "prettier", stop_after_first = true },
-        typescript = { "prettierd", "prettier", stop_after_first = true },
+        python = { "ruff_format" },
+        javascript = { "prettier" }, javascriptreact = { "prettier" },
+        typescript = { "prettier" }, typescriptreact = { "prettier" },
+        json = { "prettier" }, jsonc = { "prettier" }, css = { "prettier" }, scss = { "prettier" }, html = { "prettier" }, markdown = { "prettier" }, yaml = { "prettier" },
+        sh = { "shfmt" }, bash = { "shfmt" },
+        toml = { "taplo" },
       },
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_format = "fallback",
-      },
+      format_on_save = function(bufnr)
+        if vim.b[bufnr].disable_autoformat then return end
+        return { timeout_ms = 1200, lsp_format = "fallback" }
+      end,
     },
   },
 }

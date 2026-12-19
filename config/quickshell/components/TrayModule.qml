@@ -56,20 +56,24 @@ Item {
                     IconImage {
                         visible: root.showIcons
                         anchors.verticalCenter: parent.verticalCenter
-                        implicitSize: 16
+                        implicitSize: Theme.iconSizeFor("tray")
                         source: modelData.icon
                         asynchronous: true
                     }
                     Text {
-                        visible: !root.showIcons || root.displayMode !== 0
+                        visible: Theme.hasFormat("tray") || !root.showIcons || root.displayMode !== 0
                         readonly property string title: modelData.title || modelData.tooltipTitle || modelData.id || "app"
-                        text: root.displayMode === 2 ? title : title.slice(0, 2).toUpperCase()
+                        text: Theme.formatText("tray", {
+                            title: title,
+                            initials: title.slice(0, 2).toUpperCase()
+                        }, root.displayMode === 2 ? title : title.slice(0, 2).toUpperCase())
                         textFormat: Text.PlainText
                         anchors.verticalCenter: parent.verticalCenter
-                        width: Math.min(implicitWidth, 100)
+                        width: Math.min(implicitWidth, Theme.maxWidthFor("tray", 100))
                         elide: Text.ElideRight
                         font.family: Theme.fontFor("tray")
                         font.pixelSize: Theme.px("tray", Theme.fontSize - 1)
+                        font.weight: Theme.fontWeightFor("tray")
                         color: trayMouse.containsMouse ? Theme.primary : Theme.textOnSurface
                     }
                 }

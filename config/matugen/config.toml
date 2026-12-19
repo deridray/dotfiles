@@ -5,6 +5,10 @@ reload_apps = true
 kitty = true
 gtk_theme = true
 
+[templates.quickshell]
+input_path = '~/.config/matugen/templates/colors.css'
+output_path = '~/.config/quickshell/colors.css'
+
 [templates.btop]
 input_path = '~/.config/matugen/templates/btop.theme'
 output_path = '~/.config/btop/themes/matugen.theme'
@@ -79,15 +83,6 @@ output_path = '~/.config/qt6ct/colors.conf'
 [templates.starship]
 input_path = '~/.config/matugen/templates/starship-colors.toml'
 output_path = '~/.config/starship.toml'
-
-[templates.quickshell]
-input_path = '~/.config/matugen/templates/colors.css'
-output_path = '~/.config/quickshell/colors.css'
-
-[templates.wine]
-input_path = '~/.config/matugen/templates/wine.reg'
-output_path = '/tmp/wine.reg'
-post_hook = 'wine regedit /tmp/wine.reg'
 
 [templates.yazi]
 input_path = '~/.config/matugen/templates/yazi-theme.toml'

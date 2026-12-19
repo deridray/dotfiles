@@ -43,6 +43,32 @@ Rectangle {
     Behavior on color { ColorAnimation { duration: 120 } }
     Behavior on border.color { ColorAnimation { duration: 120 } }
 
+    // Only promote an open action. Never invoke an unrelated first action.
+    readonly property var actions: notif ? Array.from(notif.actions) : []
+    function isOpenAction(action) {
+        return action.identifier === "default" || /^(show|open)$/i.test(action.identifier)
+            || /^(show|open)$/i.test((action.text || "").trim());
+    }
+    readonly property var openAction: actions.find(a => a.identifier === "default")
+        ?? actions.find(isOpenAction) ?? null
+    readonly property var buttons: actions.filter(a => !isOpenAction(a))
+
+    function invokeAction(action, openMessage) {
+        const toast = isToast ? root : null;
+        // The sender can destroy the notification synchronously.
+        action.invoke();
+        if (toast) toast.closeRequested();
+        else if (openMessage) NotifService.panelOpen = false;
+    }
+
+    // Behind the reply field and buttons so they keep their own click targets.
+    MouseArea {
+        anchors.fill: parent
+        enabled: !!root.openAction && !slide.running && !wheelEnd.running
+        cursorShape: Qt.PointingHandCursor
+        onClicked: if (!drag.active && root.openAction) root.invokeAction(root.openAction, true)
+    }
+
     // Left urgency stripe
     Rectangle {
         anchors {
@@ -148,6 +174,7 @@ Rectangle {
                 spacing: 1
 
                 RowLayout {
+                    visible: Theme.headerVisible("notifications")
                     Layout.fillWidth: true
                     spacing: 6
 
@@ -157,13 +184,14 @@ Rectangle {
                         elide: Text.ElideRight
                         font.family: Theme.fontFor("notifications")
                         font.pixelSize: Theme.px("notifications", 11)
-                        font.weight: Font.DemiBold
+                        font.weight: Math.max(Theme.fontWeightFor("notifications"), Font.DemiBold)
                         color: root.isCritical ? Theme.error : Theme.primary
                     }
 
                     Text {
                         text: root.entry ? root.entry.timeStr : ""
                         font.family: Theme.fontFor("notifications")
+                        font.weight: Theme.fontWeightFor("notifications")
                         font.pixelSize: Theme.px("notifications", 10)
                         color: Theme.textOnSurfaceVariant
                     }
@@ -178,7 +206,7 @@ Rectangle {
                     elide: Text.ElideRight
                     font.family: Theme.fontFor("notifications")
                     font.pixelSize: Theme.px("notifications", 16)
-                    font.weight: Font.Bold
+                    font.weight: Math.max(Theme.fontWeightFor("notifications"), Font.Bold)
                     color: Theme.textOnSurface
                 }
             }
@@ -195,6 +223,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: "✕"
                     font.family: Theme.fontFor("notifications")
+                    font.weight: Theme.fontWeightFor("notifications")
                     font.pixelSize: Theme.px("notifications", 11)
                     color: closeMouse.containsMouse ? Theme.error : Theme.textOnSurfaceVariant
                 }
@@ -219,6 +248,7 @@ Rectangle {
             maximumLineCount: root.isToast ? 4 : 6
             elide: Text.ElideRight
             font.family: Theme.fontFor("notifications")
+            font.weight: Theme.fontWeightFor("notifications")
             font.pixelSize: Theme.px("notifications", 12)
             color: Theme.textOnSurfaceVariant
         }
@@ -267,6 +297,7 @@ Rectangle {
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.textOnSurface
                     font.family: Theme.fontFor("notifications")
+                    font.weight: Theme.fontWeightFor("notifications")
                     font.pixelSize: Theme.px("notifications", 12)
                     clip: true
 
@@ -284,6 +315,7 @@ Rectangle {
                         text: (root.notif && root.notif.inlineReplyPlaceholder) ? root.notif.inlineReplyPlaceholder : "Reply..."
                         color: Theme.textOnSurfaceVariant
                         font.family: Theme.fontFor("notifications")
+                        font.weight: Theme.fontWeightFor("notifications")
                         font.pixelSize: Theme.px("notifications", 12)
                         opacity: 0.7
                     }
@@ -304,7 +336,7 @@ Rectangle {
                     text: "Send"
                     font.family: Theme.fontFor("notifications")
                     font.pixelSize: Theme.px("notifications", 11)
-                    font.weight: Font.Medium
+                    font.weight: Theme.fontWeightFor("notifications")
                     color: Theme.primary
                 }
 
@@ -325,12 +357,12 @@ Rectangle {
 
         // Actions
         Flow {
-            visible: root.notif !== null && root.notif.actions && root.notif.actions.length > 0
+            visible: root.buttons.length > 0
             Layout.fillWidth: true
             spacing: 6
 
             Repeater {
-                model: root.notif ? root.notif.actions : []
+                model: root.buttons
 
                 delegate: Rectangle {
                     required property var modelData
@@ -350,7 +382,7 @@ Rectangle {
                         text: modelData.text || modelData.identifier
                         font.family: Theme.fontFor("notifications")
                         font.pixelSize: Theme.px("notifications", 11)
-                        font.weight: Font.Medium
+                        font.weight: Theme.fontWeightFor("notifications")
                         color: actMouse.containsMouse ? Theme.textOnPrimaryContainer : Theme.textOnSurface
                     }
 
@@ -359,12 +391,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            // Invoking an action may synchronously destroy this delegate.
-                            const toast = root.isToast ? root : null;
-                            modelData.invoke();
-                            if (toast) toast.closeRequested();
-                        }
+                        onClicked: root.invokeAction(modelData, false)
                     }
                 }
             }

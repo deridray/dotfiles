@@ -31,20 +31,7 @@ Item {
 
     readonly property bool isCritical: hasBattery && !charging && percent <= 15
 
-    readonly property string batteryIcon: {
-        if (charging) {
-            if (battery.state === UPowerDeviceState.FullyCharged || percent >= 98) return "󰂅";
-            return "󰂄";
-        }
-        if (percent >= 95) return "󰁹";
-        if (percent >= 80) return "󰂁";
-        if (percent >= 65) return "󰂀";
-        if (percent >= 50) return "󰁾";
-        if (percent >= 35) return "󰁽";
-        if (percent >= 20) return "󰁼";
-        if (percent >= 10) return "󰁻";
-        return "󰂃";
-    }
+    readonly property string batteryIcon: Theme.batteryGlyph(percent, battery?.state)
 
     visible: hasBattery
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -52,8 +39,8 @@ Item {
     implicitHeight: Theme.barHeight - 8
 
     ModuleLine {
-        hovered: mouseArea.containsMouse
-        color: root.isCritical ? Theme.error : Theme.primary
+        hovered: root.parent?.lineHovered ?? false
+        color: root.isCritical ? Theme.error : Theme.accentFor("battery")
     }
 
     Row {
@@ -68,16 +55,18 @@ Item {
         }
 
         Text {
-            visible: root.icons
+            visible: root.icons && !Theme.formatHasIcon("battery")
             anchors.verticalCenter: parent.verticalCenter
             text: root.batteryIcon
-            font.family: Theme.monoFamily
-            font.pixelSize: Theme.px("battery", Theme.iconSize)
+            width: Math.ceil(font.pixelSize * 1.25)
+            horizontalAlignment: Text.AlignHCenter
+            font.family: Theme.barIconFamily
+            font.pixelSize: Theme.px("battery", Theme.iconSizeFor("battery"))
             color: root.isCritical
                 ? Theme.error
                 : (root.controlOpen
-                    ? Theme.primary
-                    : (root.charging ? Theme.tertiary : Theme.primary))
+                    ? Theme.accentFor("battery")
+                    : (root.charging ? Theme.tertiary : Theme.accentFor("battery")))
 
             Behavior on color {
                 ColorAnimation { duration: 140 }
@@ -85,15 +74,22 @@ Item {
         }
 
         Text {
-            visible: !root.icons || root.displayMode !== 2
+            visible: Theme.hasFormat("battery") || !root.icons || root.displayMode !== 2
             anchors.verticalCenter: parent.verticalCenter
-            text: root.percent + "%"
-            font.family: Theme.fontFor("battery")
+            text: Theme.formatText("battery", {
+                value: root.percent,
+                percent: root.percent,
+                state: root.charging ? "charging" : "discharging",
+                icon: root.batteryIcon
+            }, root.percent + "%")
+            width: Math.min(implicitWidth, Theme.maxWidthFor("battery", 220))
+            elide: Text.ElideRight
+            font.family: Theme.formatHasIcon("battery") ? Theme.monoFamily : Theme.fontFor("battery")
             font.pixelSize: Theme.px("battery", Theme.fontSize - 1)
-            font.weight: Font.Medium
+            font.weight: Theme.fontWeightFor("battery")
             color: root.isCritical
                 ? Theme.error
-                : (root.controlOpen ? Theme.primary : Theme.textOnSurface)
+                : (root.controlOpen ? Theme.accentFor("battery") : Theme.textOnSurface)
 
             Behavior on color {
                 ColorAnimation { duration: 140 }
@@ -106,6 +102,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        onPressed: root.parent.clearHighlight()
         onClicked: root.openPowerControl()
     }
 }

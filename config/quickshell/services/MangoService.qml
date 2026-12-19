@@ -20,9 +20,10 @@ Singleton {
         return [];
     }
 
+    property string lastSnapshot: ""
     function handleLine(line: string): void {
         const trimmed = line.trim();
-        if (!trimmed.startsWith("{")) return;
+        if (!trimmed.startsWith("{") || trimmed === lastSnapshot) return;
         try {
             const data = JSON.parse(trimmed);
             if (!data.all_tags || !Array.isArray(data.all_tags)) return;
@@ -35,6 +36,8 @@ Singleton {
                     if (!firstMon) firstMon = entry.monitor;
                 }
             }
+            lastSnapshot = trimmed;
+            restartTimer.interval = 1000;
             monitorsTags = next;
             if (firstMon) defaultMonitor = firstMon;
         } catch (e) {
@@ -77,6 +80,9 @@ Singleton {
         id: restartTimer
         interval: 1000
         repeat: false
-        onTriggered: watchProc.running = true
+        onTriggered: {
+            interval = Math.min(30000, interval * 2);
+            watchProc.running = true;
+        }
     }
 }

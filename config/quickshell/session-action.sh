@@ -12,8 +12,15 @@ case "${1:-}" in
         # Keep one locker per session, including concurrent idle and key events.
         display=${WAYLAND_DISPLAY:-default}
         exec 9>"${XDG_RUNTIME_DIR:?}/qs-lock-${display##*/}.lock" || exit 1
-        flock -n 9 || exit 0
-        if ! "$HOME/.local/bin/qs" -p "$HOME/.config/quickshell/lock.qml"; then
+        if ! flock -n 9; then
+            # A shorter idle lock timer may already have started the locker.
+            if [[ $1 == suspend ]]; then
+                "$HOME/.local/bin/quickshell" ipc -p "$HOME/.config/quickshell/lock.qml" call locker suspend ||
+                    report "Could not request suspend from the active locker."
+            fi
+            exit 0
+        fi
+        if ! "$HOME/.local/bin/quickshell" -p "$HOME/.config/quickshell/lock.qml"; then
             report "QuickShell locker failed. Check session security."
             exit 1
         fi
