@@ -17,24 +17,19 @@ chmod +x ./install.sh
 ### packages:
 ```
 # main pkgs
-paru -Syu --needed stow librewolf-bin helium-browser-bin kitty foot thunar yazi neovim sddm mangowm awww matugen btop mission-center fastfetch nano xarchiver ncdu flatpak mpv qimgv fish starship nwg-look nwg-displays
+paru -Syu --needed stow librewolf-bin helium-browser-bin kitty foot thunar yazi neovim sddm mangowm awww matugen fastfetch btop mission-center cava xarchiver ncdu flatpak mpv qimgv fish starship nwg-look nwg-displays
 
 # drivers and libraries
-paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskr bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick luarocks playerctl openssh
+paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskr bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick luarocks playerctl openssh docker docker-compose
+
 # themes and fonts
 paru -Syu --needed adw-gtk-theme noto-fonts noto-fonts-emoji ttf-font-awesome ttf-jetbrains-mono-nerd ttf-google-sans papirus-icon-theme bibata-cursor-theme-bin ttf-rubik-vf ttf-material-symbols-variable-git ttf-roboto inter-font
- 
 ```
 
 ```
 # optional dependencies
-paru -Syu --needed --noconfirm zed steam cachyos-gaming-meta gamemode wine wine-mono prismlauncher discord ayugram-desktop-bin spotify spotifast jdk8-openjdk jdk17-openjdk jdk21-openjdk jdk25-openjdk cava peaclock obs-studio gpu-screen-recorder gpu-screen-recorder-ui bitwarden losslesscut-bin v4l2loopback-dkms
+paru -Syu --needed --noconfirm zed steam cachyos-gaming-meta gamemode wine wine-mono prismlauncher discord ayugram-desktop-bin spotify spotifast jdk8-openjdk jdk17-openjdk jdk21-openjdk jdk25-openjdk peaclock obs-studio gpu-screen-recorder gpu-screen-recorder-ui bitwarden losslesscut-bin v4l2loopback-dkms
 ```
-### install vencord:
-```
-sh -c "$(curl -sS https://raw.githubusercontent.com/Vendicated/VencordInstaller/main/install.sh)"
-```
-
 ### install spicetify:
 ```
 curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
@@ -54,25 +49,9 @@ chmod +x ./osu-winello.sh
 chsh -s /usr/bin/fish
 sudo chsh -s /usr/bin/fish root
 ```
-or
-### make zsh your default shell
-```
-chsh -s $(which zsh)
-sudo chsh -s /usr/bin/zsh root
-```
-then, add plugins
-```
-cd $ZSH/custom/plugins
-git clone https://github.com/zsh-users/zsh-autosuggestions
-git clone https://github.com/zsh-users/zsh-syntax-highlighting
-```
 
 ## extra
 
-### enable gsr-ui service
-```
-systemctl enable --now --user gpu-screen-recorder-ui
-```
 ### mtab theme
 <img width="1916" height="1031" alt="image" src="https://github.com/user-attachments/assets/88ccc6e6-560a-4069-836e-150568a41bf7" />
 
