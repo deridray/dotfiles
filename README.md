@@ -1,5 +1,6 @@
 # my configs for arch linux!
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/221e389a-827f-40f5-9e64-61679609a903" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9e629952-d66e-41a7-9ecf-0a6519319c96" />
+
 
 ## [video showcase](https://youtu.be/6jxcPtg3Cmk)
 
