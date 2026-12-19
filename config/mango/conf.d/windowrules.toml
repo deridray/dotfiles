@@ -221,22 +221,29 @@ is_floating = 1
 app_id = "steam"
 title = "Special Offers"
 
+# Game properties use the game name as the title. Keep the main Steam window tiled.
+[[rule.window_rule]]
+is_floating = 1
+app_id = "(?i)^steam$"
+title = "^(?!Steam$).+"
+
+# Bitwarden extension popups in Chromium and Firefox derivatives
+[[rule.window_rule]]
+is_floating = 1
+width = 480
+height = 640
+app_id = "(?i)(helium|chrom(e|ium)|brave|vivaldi|opera|msedge|microsoft-edge|firefox|librewolf|waterfox|floorp|zen|icecat|mullvadbrowser)"
+title = "(?i)^(Extension: )?(Bitwarden( Password Manager)?( - Free Password Manager)?|Bitwarden - Password Manager)( — .+)?$"
+
 # system dialogs & picture-in-picture
 [[rule.window_rule]]
 is_floating = 1
 is_global = 1
-# opaque = 1
 width = 645
 height = 363
-title = "Picture-in-Picture"
-
-[[rule.window_rule]]
-is_floating = 1
-is_global = 1
-# opaque = 1
-width = 645
-height = 363
-title = "picture-in-picture"
+offset_x = 100
+offset_y = 100
+title = "(?i)^Picture[- ]in[- ]Picture$"
 
 [[rule.window_rule]]
 is_floating = 1
