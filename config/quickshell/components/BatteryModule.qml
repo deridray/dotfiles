@@ -62,11 +62,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             font.family: Theme.barIconFamily
             font.pixelSize: Theme.px("battery", Theme.iconSizeFor("battery"))
-            color: root.isCritical
-                ? Theme.error
-                : (root.controlOpen
-                    ? Theme.accentFor("battery")
-                    : (root.charging ? Theme.tertiary : Theme.accentFor("battery")))
+            color: root.isCritical ? Theme.error : Theme.accentFor("battery")
 
             Behavior on color {
                 ColorAnimation { duration: 140 }

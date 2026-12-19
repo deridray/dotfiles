@@ -44,11 +44,7 @@ Item {
             text: root.bellIcon
             font.family: Theme.monoFamily
             font.pixelSize: Theme.px("notifications", Theme.iconSizeFor("notifications"))
-            color: root.panelOpen
-                ? Theme.accentFor("notifications")
-                : (NotifService.dnd
-                    ? Theme.textOnSurfaceVariant
-                    : (NotifService.hasNotifications ? Theme.accentFor("notifications") : Theme.textOnSurface))
+            color: Theme.accentFor("notifications")
 
             Behavior on color {
                 ColorAnimation { duration: 140 }

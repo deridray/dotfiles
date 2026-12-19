@@ -5,22 +5,21 @@ $character'''
 palette = 'colors'
 
 [palettes.colors]
-mustard = '#af8700' # example
-color1 = '#ffb68f'
-color2 = '#532201'
-color3 = '#d7c2b9'
-color4 = '#271e19'
-color5 = '#532201'
-color6 = '#1a120d'
-color7 = '#1a120d'
-color8 = '#ffb68f'
-color9 = '#cec891'
+color1 = '2'
+color2 = '0'
+color3 = '7'
+color4 = '12'
+color5 = '0'
+color6 = '0'
+color7 = '0'
+color8 = '2'
+color9 = '3'
 
 # Prompt symbols 
 [character]
 success_symbol = "[🞈](color9 bold)"
-error_symbol = "[🞈](@{error})"
-vicmd_symbol = "[🞈](#f9e2af)"
+error_symbol = "[🞈](red bold)"
+vicmd_symbol = "[🞈](yellow)"
 
 [directory]
 format = "[](fg:color1 bg:color4)[󰉋](bg:color1 fg:color2)[ ](fg:color1 bg:color4)[$path ](fg:color3 bg:color4)[ ](fg:color4)"

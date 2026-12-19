@@ -22,6 +22,7 @@ Singleton {
     property real globalOpacity: 1.0
     property bool closeIcon: false
     property real globalAnimationSpeed: 1.0
+    readonly property real mediaScrollSpeed: Number(overrideFor("media").scrollSpeed ?? 4)
     property bool animationsEnabled: true
     property bool animationsFollowMango: false
     property string globalFont: "Google Sans"

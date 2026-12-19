@@ -69,10 +69,11 @@ Item {
                 onClicked: MediaService.skip(1)
             }
         }
-        Text {
+        Item {
+            id: titleViewport
             anchors.verticalCenter: parent.verticalCenter
             visible: Theme.hasFormat("media") || root.mode !== 2 || !Theme.iconsFor("media")
-            text: Theme.formatText("media", {
+            readonly property string title: Theme.formatText("media", {
                 title: root.player?.trackTitle || "",
                 artist: root.player?.trackArtist || "",
                 album: root.player?.trackAlbum || "",
@@ -80,14 +81,64 @@ Item {
                 state: MediaService.isPlaying ? "playing" : "paused",
                 icon: MediaService.isPlaying ? "" : ""
             }, root.player?.trackTitle || root.player?.identity || "")
-            textFormat: Text.PlainText
-            width: Math.min(implicitWidth, Theme.maxWidthFor("media", 196))
-            elide: Text.ElideRight
-            maximumLineCount: 1
-            font.family: Theme.formatHasIcon("media") ? Theme.monoFamily : Theme.fontFor("media")
-            font.pixelSize: Theme.fontSizeFor("media")
-            font.weight: Theme.fontWeightFor("media")
-            color: MediaService.isPlaying ? Theme.textOnSurface : Theme.textOnSurfaceVariant
+            width: Math.min(Math.ceil(metrics.advanceWidth), Theme.maxWidthFor("media", 196))
+            height: Math.max(metrics.height, Theme.barHeight - 8)
+            clip: true
+            readonly property var letters: Array.from(title + "   ")
+            property int offset: 0
+            readonly property bool smooth: Theme.overrideFor("media").smoothScroll === true
+            readonly property bool scrolling: visible && marquee.stepMs > 0 && metrics.advanceWidth > width
+            property real progress: 0
+            onTitleChanged: {
+                offset = 0
+                if (glide.running) glide.restart()
+            }
+            TextMetrics {
+                id: metrics
+                text: titleViewport.title
+                font: scrollingTitle.font
+            }
+            TextMetrics {
+                id: cycle
+                text: titleViewport.title + "   "
+                font: scrollingTitle.font
+            }
+            NumberAnimation {
+                id: glide
+                target: titleViewport
+                property: "progress"
+                from: 0
+                to: 1
+                loops: Animation.Infinite
+                duration: marquee.interval * titleViewport.letters.length
+                running: titleViewport.scrolling && titleViewport.smooth
+                onDurationChanged: if (running) restart()
+            }
+            Timer {
+                id: marquee
+                readonly property int stepMs: Theme.animationMs(1000 / Theme.mediaScrollSpeed, "media")
+                interval: Math.max(40, stepMs)
+                running: titleViewport.scrolling && !titleViewport.smooth
+                repeat: true
+                onRunningChanged: if (!running) titleViewport.offset = 0
+                onTriggered: titleViewport.offset = (titleViewport.offset + 1) % titleViewport.letters.length
+            }
+            Text {
+                id: scrollingTitle
+                anchors.verticalCenter: parent.verticalCenter
+                x: glide.running ? -cycle.advanceWidth * titleViewport.progress : 0
+                text: {
+                    if (glide.running) return cycle.text + titleViewport.title;
+                    if (!marquee.running) return titleViewport.title;
+                    const letters = titleViewport.letters;
+                    return letters.slice(titleViewport.offset).join("") + titleViewport.title + "   ";
+                }
+                textFormat: Text.PlainText
+                font.family: Theme.formatHasIcon("media") ? Theme.monoFamily : Theme.fontFor("media")
+                font.pixelSize: Theme.fontSizeFor("media")
+                font.weight: Theme.fontWeightFor("media")
+                color: MediaService.isPlaying ? Theme.textOnSurface : Theme.textOnSurfaceVariant
+            }
         }
     }
     MouseArea {

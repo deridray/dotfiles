@@ -330,12 +330,14 @@ BarOverlay {
                         id: actions
                         visible: popup.dashboardOptions.showQuickActions !== false
                         DashboardAction {
+                            visible: actions.enabledAction("dnd")
                             glyph: NotifService.dnd ? "" : ""
                             label: NotifService.dnd ? "dnd:on" : "dnd:off"
                             onTriggered: NotifService.toggleDnd()
                         }
                         Item { visible: actions.showLabels; Layout.fillWidth: true }
                         DashboardAction {
+                            visible: actions.enabledAction("caffeine")
                             glyph: ""
                             label: PowerService.caffeine ? "caffeine:on" : "caffeine"
                             color: PowerService.caffeine ? Theme.primary : Theme.textOnSurfaceVariant
@@ -343,6 +345,7 @@ BarOverlay {
                         }
                         Item { visible: actions.showLabels; Layout.fillWidth: true }
                         DashboardAction {
+                            visible: actions.enabledAction("recorder")
                             glyph: Recorder.busy ? Recorder.icon : ""
                             label: ""
                             color: Recorder.busy ? Theme.error : Theme.primary
@@ -351,22 +354,26 @@ BarOverlay {
                         }
                         Item { visible: actions.showLabels; Layout.fillWidth: true }
                         DashboardAction {
+                            visible: actions.enabledAction("settings")
                             glyph: ""
                             label: "settings"
                             onTriggered: popup.openSettingsRequested()
                         }
                         Item { visible: actions.showLabels; Layout.fillWidth: true }
                         DashboardAction {
+                            visible: actions.enabledAction("lock")
                             glyph: ""
                             label: "lock"
                             onTriggered: popup.lockRequested()
                         }
                         Item { visible: actions.showLabels; Layout.fillWidth: true }
                         DashboardAction {
+                            visible: actions.enabledAction("power")
                             glyph: ""
                             label: "power"
                             onTriggered: popup.openPowerRequested()
                         }
+                        function enabledAction(id) { return popup.dashboardOptions.quickActions?.[id] !== false }
                     }
                 }
             }

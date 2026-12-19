@@ -33,8 +33,9 @@ PanelWindow {
 
     function runAction(index: int): void {
         if (index < 0 || index >= actions.length) return;
-        open = false;
-        activated(actions[index].key);
+        const action = actions[index];
+        if (!action.keepOpen) open = false;
+        activated(action.key);
     }
 
     function choose(index: int): void {

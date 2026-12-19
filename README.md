@@ -1,9 +1,7 @@
 # my configs for arch linux!
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/221e389a-827f-40f5-9e64-61679609a903" />
 
-## [video showcase](https://youtu.be/IKBmkHcGWys)
-
-
+## [video showcase](https://youtu.be/6jxcPtg3Cmk)
 
 ### !NOTE: these configs are made for me personally, so i don't recommend you to install all things that i have
 # 1. installation
@@ -20,7 +18,7 @@ chmod +x ./install.sh
 paru -Syu --needed stow librewolf-bin helium-browser-bin kitty foot thunar yazi neovim sddm mangowm awww matugen fastfetch btop mission-center cava xarchiver ncdu flatpak mpv qimgv fish starship nwg-look nwg-displays
 
 # drivers and libraries
-paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskr bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick luarocks playerctl openssh docker docker-compose
+paru -Syu --needed base-devel git github-cli cmake ninja wget zenity udiskr bluez blueman pipewire wireplumber pipewire-pulse pipewire-alsa pamixer mpd xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-wlr xdg-desktop-portal-gtk xwaylandvideobridge networkmanager btrfs-progs ntfs-3g gvfs gvfs-dnssd cliphist wl-clipboard ffmpeg rmpc tar unzip 7zip jq poppler tumbler fd ripgrep ripdrag fzf zoxide resvg imagemagick luarocks playerctl openssh docker docker-compose kvantum kvantum-qt5
 
 # themes and fonts
 paru -Syu --needed adw-gtk-theme noto-fonts noto-fonts-emoji ttf-font-awesome ttf-jetbrains-mono-nerd ttf-google-sans papirus-icon-theme bibata-cursor-theme-bin ttf-rubik-vf ttf-material-symbols-variable-git ttf-roboto inter-font

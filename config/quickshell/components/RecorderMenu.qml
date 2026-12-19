@@ -42,6 +42,8 @@ Panels.ActionMenu {
             if (["starting","selecting","connecting","running"].includes(Recorder.phase))
                 items.push({key:"stop", label:Recorder.active ? "stop" : "cancel", icon:""});
         }
+        items.push({key:"mic", keepOpen:true, icon:Recorder.micEnabled ? "" : "",
+            label:(Recorder.busy ? "next mic " : "mic ") + (Recorder.micEnabled ? "on" : "off")});
         items.push({key:"folder", label:Recorder.options.separateFolders ? "videos" : "folder", icon:""});
         if (Recorder.options.separateFolders)
             items.push({key:"clips", label:"clips", icon:""});
@@ -55,6 +57,7 @@ Panels.ActionMenu {
         case "pause": Recorder.pause(); break;
         case "stop": Recorder.stop(); break;
         case "save": Recorder.saveReplay(); break;
+        case "mic": Recorder.toggleMic(); break;
         case "folder": Recorder.openFolder(Recorder.folder); break;
         case "clips": Recorder.openFolder(Recorder.replayFolder); break;
         case "clip": Recorder.saveClip(Number(Recorder.session.clipSeconds)); break;

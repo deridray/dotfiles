@@ -44,15 +44,15 @@ app_id = "spotify"
 # unfocused_opacity = 0.80
 # app_id = "discord"
 
-[[rule.window_rule]]
-focused_opacity = 0.80
-unfocused_opacity = 0.80
-app_id = "org.telegram.desktop"
+# [[rule.window_rule]]
+# focused_opacity = 0.80
+# unfocused_opacity = 0.80
+# app_id = "org.telegram.desktop"
 
-[[rule.window_rule]]
-focused_opacity = 0.80
-unfocused_opacity = 0.80
-app_id = "com.ayugram.desktop"
+# [[rule.window_rule]]
+# focused_opacity = 0.80
+# unfocused_opacity = 0.80
+# app_id = "com.ayugram.desktop"
 
 [[rule.window_rule]]
 focused_opacity = 0.80

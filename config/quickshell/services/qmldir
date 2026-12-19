@@ -14,3 +14,4 @@ singleton Islands 1.0 Islands.qml
 
 singleton Keybindings 1.0 Keybindings.qml
 singleton Recorder 1.0 Recorder.qml
+singleton Displays 1.0 Displays.qml

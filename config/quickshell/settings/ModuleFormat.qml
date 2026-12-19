@@ -188,6 +188,29 @@ ColumnLayout {
         DashMono { section: "settings"; text: Number(editor.options.controlSize ?? 32) + " px" }
     }
     RowLayout {
+        visible: editor.moduleId === "media"
+        Layout.fillWidth: true
+        DashMono { section: "settings"; text: "title scrolling"; Layout.preferredWidth: 164 }
+        ChoiceStrip {
+            Layout.fillWidth: true
+            choices: ["Stepped", "Smooth"]
+            selected: editor.options.smoothScroll ? 1 : 0
+            onPicked: i => Theme.setOverride("media", "smoothScroll", i === 1)
+        }
+    }
+    RowLayout {
+        visible: editor.moduleId === "media"
+        Layout.fillWidth: true
+        DashMono { section: "settings"; text: "title scroll speed"; Layout.preferredWidth: 164 }
+        SettingSlider {
+            Layout.fillWidth: true
+            from: 1; to: 12; stepSize: 0.25
+            value: Theme.mediaScrollSpeed
+            onEdited: value => Theme.setOverride("media", "scrollSpeed", value)
+        }
+        DashMono { section: "settings"; text: Theme.mediaScrollSpeed + " chars/s"; Layout.preferredWidth: 120 }
+    }
+    RowLayout {
         visible: editor.moduleId === "volume"
         Layout.fillWidth: true
         DashMono { section: "settings"; text: "wheel step"; Layout.preferredWidth: 164 }

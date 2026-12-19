@@ -22,15 +22,16 @@ Item {
             ["Theme", themePage, "general global default font weight size spacing margin padding opacity rounding corners typography animation speed motion"],
             ["Interface", interfacePage, "settings position close button icon text header tray menu reset layout overrides elements"],
             ["Settings style", settingsStyle, styleTerms], ["Tray menu", trayStyle, styleTerms]]},
+        {group:"Desktop", id:"displays", icon:"", title:"Displays", tabs:[
+            ["Displays", displaysPage, "mango monitors resolution refresh rate hz position layout rotation orientation scale vrr adaptive sync"]]},
         {group:"Desktop", id:"wallpaper", icon:"󰸉", title:"Wallpaper", tabs:[
             ["Picker", wallpaperPage, "directory folder library grid row columns preview size header"]]},
         {group:"Desktop", id:"bar", icon:"󰍜", title:"Bar", tabs:[
             ["Layout", barPage, "position edge height islands center only single line top bottom"],
             ["Behavior", behaviorPage, "dynamic island exclude panels keep bar visible hover dashboard notifications pop-ups control center launcher clipboard power menu recorder wallpaper settings tray polkit authentication flyout placement origin"],
-            ["Workspaces", workspacesPage, "dots icons numbers labels spacing gap windows"], ["Style", barStyle, styleTerms]]},
-        {group:"Desktop", id:"modules", icon:"󰆧", title:"Bar modules", tabs:[
-            ["Arrange", orderPage, "add hide remove left center right drag reorder reset position"],
-            ["Customize", modulesPage, "clock time date format icon media player network battery language bluetooth tray workspaces volume cpu ram gpu visualizer desktop audio silence hide silent notifications " + styleTerms]]},
+            ["Workspaces", workspacesPage, "dots icons numbers labels spacing gap windows"],
+            ["Modules", barModulesPage, "add hide remove left center right drag reorder reset clock time date format icon media player network battery language bluetooth tray volume cpu ram gpu visualizer"],
+            ["Style", barStyle, styleTerms]]},
         {group:"Panels", id:"launcher", icon:"󰀻", title:"Launcher", tabs:[
             ["Window", launcherPage, "position alignment width rows size compact wide layout header emoji tabs"],
             ["Results", resultsPage, "apps spacing icons padding margins gap height"],
@@ -286,6 +287,7 @@ Item {
     Component { id: recorderReplay; Panels.RecorderSettings { tab: "replay" } }
     Component { id: recorderFiles; Panels.RecorderSettings { tab: "files" } }
     Component { id: recorderAdvanced; Panels.RecorderSettings { tab: "advanced" } }
+    Component { id: displaysPage; Panels.DisplaySettings {} }
     Component { id: themePage; Panels.AppearanceEditor {} }
     Component { id: settingsStyle; Panels.AppearanceEditor { target: "settings" } }
     Component { id: trayStyle; Panels.AppearanceEditor { target: "trayMenu" } }
@@ -391,7 +393,7 @@ Item {
                     }
                 }
             }
-            DashCommand {section:"settings"; text:"Arrange bar modules  →"; onTriggered:browser.navigate("modules")}
+            DashCommand {section:"settings"; text:"Arrange bar modules  →"; onTriggered:browser.navigate("bar")}
         }
     }
     Component {
@@ -521,6 +523,16 @@ Item {
         }
     }
     Component { id: workspacesPage; Panels.WorkspaceSettings {} }
+    Component {
+        id: barModulesPage
+        ColumnLayout {
+            spacing:12
+            Panels.SettingsSection { title:"Modules" }
+            Panels.ModuleOrder { viewport:flick; onCustomize:id=>{browser.moduleId=id;browser.choose(browser.pageIndex,3)} }
+            Panels.SettingsSection { title:"Customize module" }
+            Panels.ModuleSettings { selectedModule:browser.moduleId; onSelected:key=>browser.moduleId=key }
+        }
+    }
     Component {
         id: orderPage
         ColumnLayout {

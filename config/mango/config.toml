@@ -1,6 +1,8 @@
 # Mango Conf.dig :D
 auto_reload_config=1
 
+env=QT_STYLE_OVERRIDE,kvantum
+
 source=~/.config/mango/conf.d/appearance.toml
 source=~/.config/mango/conf.d/autostart.toml
 source=~/.config/mango/conf.d/binds.toml

@@ -5,7 +5,7 @@
   "fullscreenAction": 0,
   "screenshotDirectory": "~/pictures/screenshots",
   "screenshotFormat": "%Y-%m-%d_%H-%M-%S-%L",
-  "currentWallpaper": "/home/deridray/wallpapers/Castle.jpg",
+  "currentWallpaper": "/home/deridray/wallpapers/Forest-2.jpg",
   "wallpaperLayout": "grid",
   "wallpaperColumns": 4,
   "wallpaperPreviewSize": 180,
@@ -56,9 +56,9 @@
     "toastX": 0,
     "toastEdge": 0,
     "lockBackdrop": 0,
-    "lockBox": 0,
+    "lockBox": 1,
     "lockOutline": 0,
-    "lockField": 0,
+    "lockField": 1,
     "lockScale": 2,
     "lockStats": 0,
     "lockMedia": 1,
@@ -68,16 +68,6 @@
     "keepBarOnHover": 1
   },
   "barModules": [
-    {
-      "id": "workspaces",
-      "zone": "left",
-      "enabled": true
-    },
-    {
-      "id": "clock",
-      "zone": "center",
-      "enabled": true
-    },
     {
       "id": "cpu",
       "zone": "right",
@@ -134,13 +124,23 @@
       "enabled": false
     },
     {
+      "id": "recorder",
+      "zone": "right",
+      "enabled": true
+    },
+    {
+      "id": "workspaces",
+      "zone": "left",
+      "enabled": true
+    },
+    {
       "id": "media",
       "zone": "left",
       "enabled": true
     },
     {
-      "id": "recorder",
-      "zone": "right",
+      "id": "clock",
+      "zone": "center",
       "enabled": true
     }
   ],
@@ -165,7 +165,10 @@
         "chromium"
       ],
       "icons": true,
-      "displayMode": 0
+      "displayMode": 0,
+      "controlSize": 28,
+      "scrollSpeed": 3,
+      "smoothScroll": true
     },
     "dashboard": {
       "blacklist": [
@@ -173,7 +176,17 @@
         "chromium"
       ],
       "showDate": false,
-      "quickActionIconsOnly": true
+      "quickActionIconsOnly": true,
+      "showQuickActions": true,
+      "quickActions": {
+        "dnd": true,
+        "caffeine": false,
+        "recorder": true,
+        "settings": true,
+        "lock": false,
+        "power": true
+      },
+      "useIsland": true
     },
     "lockScreen": {
       "blurStrength": 1,
@@ -184,7 +197,8 @@
       "iconSize": 14
     },
     "battery": {
-      "iconSize": 14
+      "iconSize": 14,
+      "icons": true
     },
     "ram": {
       "icons": true,

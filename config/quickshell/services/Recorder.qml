@@ -239,9 +239,12 @@ Singleton {
     }
     Component.onDestruction: { if (engine.running) engine.signal(2); }
 
+    readonly property bool micEnabled: (options.audio ?? 0) >= 4
+        ? !!options.addMic : options.audio === 2 || options.audio === 3
+
     function toggleMic(): void {
         const mode = options.audio ?? 0;
-        const enabled = mode >= 4 ? !options.addMic : mode < 2;
+        const enabled = !micEnabled;
         if (mode >= 4) Theme.setOverride("recorder","addMic",enabled);
         else Theme.setOverride("recorder","audio",[3,2,1,0][mode]);
         notify("Microphone " + (enabled ? "on" : "off") + (busy ? " for the next session" : ""));
